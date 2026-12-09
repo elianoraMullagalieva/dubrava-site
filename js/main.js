@@ -79,15 +79,7 @@
     });
   }
 
-  /* ---------- Вариант первого экрана ---------- */
-  function setHero(v) {
-    document.body.dataset.hero = v;
-    $$('[data-hero-variant]').forEach(s => { s.hidden = s.dataset.heroVariant !== v; });
-    $$('[data-set-hero]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setHero === v)));
-    history.replaceState(null, '', v === 'b' ? '#hero-b' : location.pathname);
-  }
-  $$('[data-set-hero]').forEach(b => b.addEventListener('click', () => setHero(b.dataset.setHero)));
-  setHero(location.hash === '#hero-b' ? 'b' : 'a');
+  /* вариант первого экрана задаётся страницей (index / hero-1 / hero-3 / hero-4) */
 
   /* ---------- Статус по московскому времени: красный квадратик, если не работаем ---------- */
   function updateStatus() {

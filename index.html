@@ -8,10 +8,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=6">
-  <link rel="stylesheet" href="css/a4.css?v=6">
+  <script>
+    /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
+    (function () {
+      var F = { geologica: 'Geologica', onest: 'Onest', golos: 'Golos Text', raleway: 'Raleway', jost: 'Jost', montserrat: 'Montserrat' };
+      var k = (new URLSearchParams(location.search).get('font') || '').toLowerCase(), f = F[k];
+      if (!f || k === 'montserrat') return;
+      var l = document.createElement('link'); l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?family=' + f.replace(/ /g, '+') + ':wght@300;400;500;600&display=swap';
+      document.head.appendChild(l);
+      document.documentElement.style.setProperty('--font', '"' + f + '"');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/a4.css?v=7">
+  <link rel="stylesheet" href="css/v3.css?v=1">
 </head>
-<body data-hero="a">
+<body data-hero="2">
 
 <!-- ===== Иконки: тонкая линия, стиль Б «с разрывом» ===== -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -34,84 +47,35 @@
 
 <!-- ===================== ШАПКА ===================== -->
 <header class="site-header" id="top">
-  <div class="container site-header__in">
+  <div class="hdr">
     <a class="logo" href="#top" aria-label="DUBRAVA — на главную">
       <span class="logo__word">DUBRAVA</span>
       <span class="logo__desc">фабрика кухонь на заказ с 2011 года</span>
     </a>
-    <!-- служебный переключатель вариантов первого экрана: в шапке, ничего не перекрывает -->
-    <div class="variant-switch" role="group" aria-label="Вариант первого экрана">
-      <span class="variant-switch__t">экран</span>
-      <button type="button" data-set-hero="a" aria-pressed="true">А<span class="variant-switch__x"> · 50/50</span></button>
-      <button type="button" data-set-hero="b" aria-pressed="false">Б<span class="variant-switch__x"> · фото</span></button>
-    </div>
-    <div class="hdr-right">
-      <div style="display:flex;align-items:center">
-        <div class="capsule">
-          <a class="capsule__rating" href="#cases" aria-label="Рейтинг 5,0 на Яндекс Картах">5,0 <svg viewBox="0 0 232.26 40" aria-hidden="true"><use href="#i-yandex"/></svg></a>
-          <i class="sep sep--phone"></i>
-          <a class="capsule__phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
-          <i class="sep sep--write"></i>
-          <span class="capsule__write">напишите<br>в мессенджер</span>
-          <span class="capsule__msgs">
-            <a class="msg-btn msg-btn--tg" href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
-            <a class="msg-btn msg-btn--wa" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
-          </span>
-        </div>
-        <button class="menu-btn" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
+    <nav class="hdr__nav" aria-label="Разделы">
+      <a href="#catalog">Каталог</a><a href="#steps">Этапы</a><a href="#cases">Проекты</a><a href="#calc">Расчёт</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__rating" href="#cases" aria-label="Рейтинг 5,0 на Яндекс Картах"><span class="hdr__num">5,0</span><svg viewBox="0 0 232.26 40" aria-hidden="true"><use href="#i-yandex"/></svg></a>
+      <div class="hdr__call">
+        <a class="hdr__phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
+        <p class="status" data-status><i class="sq" data-status-sq></i><span data-status-text>сейчас работаем</span></p>
       </div>
-      <!-- статус: красный квадратик, когда не работаем; без дубля «оставьте заявку» -->
-      <p class="status" data-status>
-        <i class="sq" data-status-sq></i>
-        <span data-status-text>сейчас работаем</span>
-        <span aria-hidden="true">·</span>
-        <a class="status__call" href="#calc">перезвоните мне</a>
-      </p>
+      <span class="hdr__msgs">
+        <a class="msg-btn msg-btn--tg" href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
+        <a class="msg-btn msg-btn--wa" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+      </span>
+      <button class="menu-btn" aria-label="Меню"><svg><use href="#i-menu"/></svg></button>
     </div>
   </div>
 </header>
 
 <main>
 
-<!-- ===================== 01 · ПЕРВЫЙ ЭКРАН · ВАРИАНТ А ===================== -->
-<section class="hero hero-a" data-hero-variant="a" aria-label="Первый экран, вариант А">
-  <div class="hero-a__text">
-    <div class="hero-a__top">
-      <h1 class="h1 hero-a__title">
-        <span class="line-up"><span>Кухни</span></span>
-        <span class="line-up"><span>на заказ</span></span>
-        <span class="line-up"><span>за 21 день</span></span>
-      </h1>
-      <p class="lead muted hero-a__lead fade-in">Проектируем, производим на своей фабрике в Подмосковье и устанавливаем под ключ. Цена в договоре не меняется.</p>
-      <div class="hero-actions fade-in">
-        <a class="btn btn--dark" href="#calc">Рассчитать кухню <svg><use href="#i-arrow"/></svg></a>
-        <a class="link" href="#catalog">Смотреть каталог <svg><use href="#i-arrow-ur"/></svg></a>
-      </div>
-    </div>
-    <article class="passport fade-in" aria-label="Почему DUBRAVA">
-      <div class="passport__top">
-        <span class="pill pill--paper"><i class="sq"></i>почему DUBRAVA</span>
-        <a class="link" href="#catalog">в каталог <svg><use href="#i-arrow-ur"/></svg></a>
-      </div>
-      <div class="passport__body">
-        <div class="passport__photo"><img src="img/bordo-ruka-yashchik.png" width="960" height="1280" alt="Рука открывает рифлёный ящик кухни"></div>
-        <div class="facts">
-          <div class="fact"><span class="num">0 ₽</span><p>бесплатный замер в день обращения</p></div>
-          <div class="fact"><span class="num">5 лет</span><p>гарантия на корпус и фурнитуру</p></div>
-          <div class="fact"><span class="num">0%</span><p>рассрочка без первого взноса</p></div>
-        </div>
-      </div>
-    </article>
-  </div>
-  <div class="hero-a__photo photo-in">
-    <img src="img/oliva-polubokom.png" width="1536" height="1024" alt="Кухня из ореха с оливковой плиткой и островом">
-    <span class="pill pill--photo"><i class="sq"></i>кухня «Оливка и дерево»</span>
-  </div>
-</section>
 
 <!-- ===================== 01 · ПЕРВЫЙ ЭКРАН · ВАРИАНТ Б · её макет А4 48:296 ===================== -->
-<section class="hero-b4" data-hero-variant="b" aria-label="Первый экран, вариант Б" hidden>
-  <div class="hero-b4__photo photo-in">
+<section class="hero-b4" aria-label="Первый экран">
+  <div class="hero-b4__photo photo-fade">
     <img src="img/a4/hero-bordo-ostrov-kran.png" width="1536" height="1024" alt="Кухня с бордовой плиткой, латунным краном и каменным островом">
   </div>
   <!-- метки на фото: волна по очереди -->
@@ -120,6 +84,7 @@
   <button class="mark hero-b4__m3" style="--d:.7s" aria-label="Столешница — камень"></button>
 
   <div class="a4-box hero-b4__box">
+    <div class="hero-b4__stack">
     <h1 class="hero-b4__title">
       <span class="line-up"><span>Кухни на заказ</span></span>
       <span class="line-up"><span>с гарантией 5 лет</span></span>
@@ -137,6 +102,7 @@
         <div class="pass4__fact"><span class="cnt-xs">03</span><div><span class="num4">0%</span><p>рассрочка без<br>первого взноса</p></div></div>
       </div>
     </article>
+    </div>
 
     <!-- вертикальная плашка справа -->
     <article class="vplq fade-in" aria-label="21 день">
@@ -151,8 +117,8 @@
   </div>
 </section>
 
-<!-- мобильный переключатель вариантов первого экрана -->
-<div class="variant-strip"><span>Вариант первого экрана</span><div class="variant-switch" role="group" aria-label="Вариант первого экрана"><button type="button" data-set-hero="a" aria-pressed="true">А · 50/50</button><button type="button" data-set-hero="b" aria-pressed="false">Б · фото</button></div></div>
+
+
 
 <!-- ===================== 02 · ВЫГОДЫ · горизонтальный скролл · её макет А4 48:357 ===================== -->
 <section class="hs" id="benefits" data-hs aria-label="Выгоды">
@@ -162,7 +128,7 @@
       <article class="panel">
         <div class="panel__text">
           <span class="cnt">(02)</span>
-          <h2 class="h2-4">Кухня на 20%<br>дешевле салона</h2>
+          <h2 class="h2-4">Кухня на 20% <br>дешевле салона</h2>
           <div class="panel__bottom">
             <p class="lead4">Своя фабрика в Подмосковье —<br>делаем кухни без посредников</p>
             <div class="pills4"><span class="pill4"><i></i>без дилера и шоурума</span><span class="pill4"><i></i>сертификат на каждую кухню</span></div>
@@ -184,7 +150,7 @@
       <article class="panel">
         <div class="panel__text">
           <span class="cnt">(02)</span>
-          <h2 class="h2-4">Рассрочка 0%<br>на 12 месяцев</h2>
+          <h2 class="h2-4">Рассрочка 0% <br>на 12 месяцев</h2>
           <div class="panel__bottom">
             <p class="lead4">Без первого взноса,<br>платёж от 9 900 ₽ в месяц</p>
             <p class="txt-s muted4">Или оплата по этапам заказа —<br>как вам удобнее.</p>
@@ -205,7 +171,7 @@
       <article class="panel">
         <div class="panel__text">
           <span class="cnt">(02)</span>
-          <h2 class="h2-4">3D-проект кухни<br>бесплатно</h2>
+          <h2 class="h2-4">3D-проект кухни <br>бесплатно</h2>
           <div class="panel__bottom">
             <p class="lead4">За 1 день — до оплаты.<br>Увидите кухню в своём интерьере</p>
             <p class="txt-s muted4">и поправите её до запуска в цех.</p>
@@ -229,43 +195,47 @@
   </div>
 </section>
 
-<!-- ===================== 03 · ЦЕНА ИЗ ДОГОВОРА · её макет А4 48:373 ===================== -->
-<section class="price4" id="no-extra" aria-label="Цена из договора не меняется">
-  <div class="a4-box price4__box">
-    <span class="cnt price4__cnt">(03)</span>
-    <h2 class="h2-4 price4__title">Кухня точно по размерам и в срок —<br>цена из договора не меняется</h2>
-    <p class="price4__sub">Смета построчно, свой цех с ЧПУ и штатные сборщики — поэтому цену, срок и гарантию записываем в договор до оплаты.</p>
-    <p class="price4__hint">Выберите преимущество, чтобы узнать,<br>за счёт чего оно достигается</p>
-
-    <div class="tabs4" role="tablist" aria-label="Преимущества" data-tabs4>
-      <button class="tab4" role="tab" aria-selected="true" data-tab="0"><img src="img/a4/terra-yashchik.png" width="960" height="1280" alt="">0 ₽ доплат после замера</button>
-      <button class="tab4" role="tab" aria-selected="false" data-tab="1"><img src="img/a4/offer2.png" width="1536" height="1024" alt="">Готова за 14 дней</button>
-      <button class="tab4" role="tab" aria-selected="false" data-tab="2"><img src="img/a4/offer1.png" width="1536" height="1024" alt="">Гарантия 5 лет</button>
+<!-- ===================== 03 · ЧТО В ЦЕНЕ · кухня с точками (v3) ===================== -->
+<section class="k3" id="no-extra" aria-label="Цена из договора не меняется">
+  <div class="a4-box k3__box">
+    <div class="k3__head">
+      <span class="cnt">(03)</span>
+      <h2 class="h2-4">Цена из договора <br>не меняется</h2>
+      <p class="k3__sub">Нажмите на точку на кухне — покажем, что уже входит в смету.</p>
     </div>
-
-    <div class="price4__content" data-tab4-content>
-      <h3 class="h3-4" data-t="h">Цена в договоре — 0 ₽<br>доплат после замера</h3>
-      <ol class="pts4">
-        <li><span class="cnt-xs">01</span><p data-t="p1">Смета построчно: фасады, фурнитура, доставка, сборка и подключение техники — ничего не добавится после замера.</p></li>
-        <li><span class="cnt-xs">02</span><p data-t="p2">Дизайн-замерщик считает по своим замерам и смете — пересчёта после замера не бывает.</p></li>
-      </ol>
-      <a class="btn4 btn4--w" href="#calc"><span data-t="b">Получить смету кухни</span><span>→</span></a>
+    <div class="k3__stage" data-k3>
+      <div class="k3__scene" data-k3-scene>
+        <div class="k3__cam" data-k3-cam>
+          <img src="img/bordo-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня с рифлёными фасадами, островом из камня и бордовой плиткой">
+        <button class="k3__dot" data-k3-dot="0" style="left:8%;top:22%;--d:0.0s" aria-label="Фасады"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>фасады</span></button>
+        <button class="k3__dot k3__dot--l" data-k3-dot="1" style="left:90.7%;top:43%;--d:0.3s" aria-label="Фурнитура"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>фурнитура</span></button>
+        <button class="k3__dot" data-k3-dot="2" style="left:4.6%;top:40%;--d:0.6s" aria-label="Подключение техники"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>подключение техники</span></button>
+        <button class="k3__dot" data-k3-dot="3" style="left:58%;top:62%;--d:0.9s" aria-label="Сборка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>сборка</span></button>
+        <button class="k3__dot k3__dot--l" data-k3-dot="4" style="left:79%;top:55%;--d:1.2s" aria-label="Доставка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>доставка</span></button>
+        </div>
+      </div>
+      <article class="k3__card" data-k3-card aria-live="polite">
+        <div class="k3__all" data-k3-all>
+          <span class="cnt-xs">в смете · 0 ₽ доплат</span>
+          <p class="k3__lead">5 пунктов, которые обычно «доплачивают», у нас уже в цене</p>
+          <ol class="k3__idx">
+          <li><button data-k3-go="0"><span class="cnt-xs">01</span>Фасады</button></li>
+          <li><button data-k3-go="1"><span class="cnt-xs">02</span>Фурнитура</button></li>
+          <li><button data-k3-go="2"><span class="cnt-xs">03</span>Подключение техники</button></li>
+          <li><button data-k3-go="3"><span class="cnt-xs">04</span>Сборка</button></li>
+          <li><button data-k3-go="4"><span class="cnt-xs">05</span>Доставка</button></li>
+          </ol>
+        </div>
+        <div class="k3__one" data-k3-one hidden>
+          <div class="k3__one-top"><span class="cnt-xs" data-k="n">01 / 05</span><button class="a4-link" data-k3-back>← все пункты</button></div>
+          <h3 class="h3-4" data-k="h">Фасады</h3>
+          <p class="k3__txt" data-k="p"></p>
+          <div class="k3__price"><span class="num4">0 ₽</span><span class="txt-s">доплат — уже в смете</span></div>
+          <div class="k3__nav"><button data-k3-prev aria-label="Предыдущий пункт">←</button><button data-k3-next aria-label="Следующий пункт">→</button></div>
+        </div>
+      </article>
     </div>
-
-    <div class="price4__big" data-t-big>
-      <img src="img/a4/terra-ostrov.png" width="1536" height="1024" loading="lazy" alt="Деревянная столешница с подсветкой и терракотовой плиткой" data-t="img1">
-      <span class="pill4 pill4--photo price4__pill"><i></i><span data-t="pill">смета построчно · цена в договоре</span></span>
-      <span class="mtag price4__t1" style="--d:0s"><button class="mark mark--s" aria-label="Подробнее"></button><span class="pill4 pill4--photo"><i></i><span data-t="m1">столешница · в смете</span></span></span>
-      <span class="mtag mtag--left price4__t2" style="--d:.35s"><span class="pill4 pill4--photo"><i></i><span data-t="m2">подсветка · в смете</span></span><button class="mark mark--s" aria-label="Подробнее"></button></span>
-      <span class="mtag price4__t3" style="--d:.7s"><button class="mark mark--s" aria-label="Подробнее"></button><span class="pill4 pill4--photo"><i></i><span data-t="m3">фасады · в смете</span></span></span>
-    </div>
-    <div class="price4__small"><img src="img/a4/terra-yashchik.png" width="960" height="1280" loading="lazy" alt="Выдвижной ящик с доводчиком" data-t="img2"></div>
-
-    <div class="micro4 price4__micro">
-      <img src="img/a4/terra-yashchik.png" width="960" height="1280" loading="lazy" alt="" data-t="img3">
-      <div><span class="micro4__num" data-t="mn">0 ₽</span><span class="micro4__txt" data-t="mt">доплат после замера</span></div>
-    </div>
-    <span class="cnt-xs price4__pager" data-t="pg">01 / 03</span>
+    <a class="btn4 btn4--w k3__btn" href="#calc"><span>Получить смету кухни</span><span>→</span></a>
   </div>
 </section>
 
@@ -274,8 +244,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="reveal">
-        <div class="sec-label"><span class="pill pill--paper"><i class="sq"></i><span class="q">“</span>каталог<span class="q">”</span></span></div>
-        <h2 class="h2 sec-head__title">Готовые кухни — подгоним под ваш размер</h2>
+        <div class="sec-label"><span class="cnt-s">(04)&nbsp;&nbsp;каталог</span></div>
+        <h2 class="h2-4 sec-head__title">Готовые кухни — <br>подгоним под ваш размер</h2>
       </div>
       <a class="link reveal" data-delay="2" href="#catalog">Весь каталог · 24 кухни <svg><use href="#i-arrow-ur"/></svg></a>
     </div>
@@ -339,8 +309,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="reveal">
-        <div class="sec-label"><span class="pill pill--paper"><i class="sq"></i><span class="q">“</span>этапы<span class="q">”</span></span></div>
-        <h2 class="h2 sec-head__title">Кухня за 17 дней по цене из договора</h2>
+        <div class="sec-label"><span class="cnt-s">(05)&nbsp;&nbsp;этапы</span></div>
+        <h2 class="h2-4 sec-head__title">Кухня за 17 дней <br>по цене из договора</h2>
       </div>
       <p class="muted measure reveal" data-delay="2">Один дизайнер ведёт заказ от замера до сборки: каждый этап вы принимаете сами, доплат после договора нет.</p>
     </div>
@@ -358,8 +328,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="reveal">
-        <div class="sec-label"><span class="pill pill--paper"><i class="sq"></i><span class="q">“</span>сравнение<span class="q">”</span></span></div>
-        <h2 class="h2 sec-head__title">Фабрика, салон или мастер: давайте сравним</h2>
+        <div class="sec-label"><span class="cnt-s">(06)&nbsp;&nbsp;сравнение</span></div>
+        <h2 class="h2-4 sec-head__title">Фабрика, салон или мастер: <br>давайте сравним</h2>
       </div>
       <p class="muted measure reveal" data-delay="2">Кухня 3 м с австрийской фурнитурой в Москве — сравнили по тому, что проверяют до договора.</p>
     </div>
@@ -393,8 +363,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="reveal">
-        <div class="sec-label"><span class="pill pill--paper"><i class="sq"></i><span class="q">“</span>работы<span class="q">”</span></span></div>
-        <h2 class="h2 sec-head__title">312 кухонь за 3 года — 296 смонтировали в срок</h2>
+        <div class="sec-label"><span class="cnt-s">(07)&nbsp;&nbsp;наши проекты</span></div>
+        <h2 class="h2-4 sec-head__title">312 кухонь за 3 года — <br>296 смонтировали в срок</h2>
       </div>
       <p class="muted measure reveal" data-delay="2">Кадры с объекта, цифры до и после, акт приёмки и слова хозяев.</p>
     </div>
@@ -408,8 +378,8 @@
   <div class="container">
     <div class="sec-head">
       <div class="reveal">
-        <div class="sec-label"><span class="pill pill--paper"><i class="sq"></i><span class="q">“</span>расчёт<span class="q">”</span></span></div>
-        <h2 class="h2 sec-head__title">Рассчитаем вашу кухню с ценой в договоре за 1 день</h2>
+        <div class="sec-label"><span class="cnt-s">(08)&nbsp;&nbsp;расчёт</span></div>
+        <h2 class="h2-4 sec-head__title">Рассчитаем кухню с ценой <br>в договоре за 1 день</h2>
       </div>
       <p class="muted measure reveal" data-delay="2">Покажем цену по позициям: корпус, фасады, фурнитура, сборка. 3D-проект кухни — в подарок.</p>
     </div>
@@ -498,7 +468,8 @@
 
 
 
-<script src="js/main.js?v=6"></script>
-<script src="js/a4.js?v=6"></script>
+<script src="js/main.js?v=7"></script>
+<script src="js/a4.js?v=7"></script>
+<script src="js/v3.js?v=1"></script>
 </body>
 </html>
