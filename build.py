@@ -12,3 +12,30 @@ for keep, name in pages.items():
     s = s.replace('{{HERO}}', keep)
     (here / name).write_text(s)
     print(name, len(s))
+
+# ---------- fonts.html: блоки 1–2 с переключателем шрифта на каждом блоке ----------
+import re as _re
+FONTS = [('Montserrat', 'Montserrat'), ('Geologica', 'Geologica'), ('Onest', 'Onest'), ('Golos Text', 'Golos'),
+         ('Raleway', 'Raleway'), ('Unbounded', 'Unbounded'), ('Manrope', 'Manrope'), ('Wix Madefor Display', 'Wix Madefor')]
+def switch(scope, label):
+    btns = ''.join(f'<button type="button" data-ff="{f}" aria-pressed="{str(i == 0).lower()}" style="font-family:\'{f}\'">{n}</button>'
+                   for i, (f, n) in enumerate(FONTS))
+    return f'<div class="fsw fsw--{scope}" role="group" aria-label="Шрифт блока" data-fsw="{scope}"><span class="fsw__t">{label}</span><div class="fsw__list">{btns}</div></div>'
+s = (here / 'index.html').read_text()
+a = s.index('<!-- ===================== 03 · ЧТО В ЦЕНЕ'); b = s.index('</main>')
+s = s[:a] + s[b:]
+s = _re.sub(r'<footer class="footer">.*?</footer>\n?', '', s, flags=_re.S)
+s = s.replace('<header class="site-header" id="top">', '<header class="site-header" id="top" data-ff-scope="hero">')
+s = s.replace('<section class="hero-b4" aria-label="Первый экран">', '<section class="hero-b4" aria-label="Первый экран" data-ff-scope="hero">')
+i = s.index('</section>', s.index('<section class="hero-b4"'))
+s = s[:i] + '  ' + switch('hero', 'шрифт · блок 1') + '\n' + s[i:]
+s = s.replace('<section class="hs" id="benefits" data-hs aria-label="Выгоды">', '<section class="hs" id="benefits" data-hs aria-label="Выгоды" data-ff-scope="hs">')
+s = _re.sub(r'<div class="a4-box"><div class="prog" aria-hidden="true">(.*?)</div></div>',
+            lambda m: f'<div class="a4-box fsw-row"><div class="prog" aria-hidden="true">{m.group(1)}</div>{switch("hs", "шрифт · блок 2")}</div>', s, count=1, flags=_re.S)
+fam = '&'.join('family=' + f.replace(' ', '+') + ':wght@400;500;600' for f, _ in FONTS[1:])
+s = s.replace('<link rel="stylesheet" href="css/v3.css?v=1">',
+              f'<link rel="stylesheet" href="css/v3.css?v=1">\n  <link href="https://fonts.googleapis.com/css2?{fam}&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="css/fonts.css?v=1">')
+s = s.replace('<script src="js/v3.js?v=1"></script>', '<script src="js/v3.js?v=1"></script>\n<script src="js/fonts.js?v=1"></script>')
+s = s.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — шрифты на блоках 1–2</title>')
+(here / 'fonts.html').write_text(s)
+print('fonts.html', len(s))

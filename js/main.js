@@ -125,6 +125,7 @@
 
   /* ---------- Этапы ---------- */
   const tlSteps = $('.tl-steps'), stageBox = $('[data-stage]');
+  if (tlSteps && stageBox) {
   STAGES.forEach((s, i) => {
     const b = document.createElement('button');
     b.className = 'tl-step'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0));
@@ -162,8 +163,11 @@
   }
   showStage(0);
 
+  }
+
   /* ---------- Кейсы ---------- */
   const caseTabs = $('[data-case-tabs]'), caseBox = $('[data-case]');
+  if (caseTabs && caseBox) {
   CASES.forEach((c, i) => {
     const b = document.createElement('button');
     b.className = i === 0 ? 'pill pill--dark' : 'pill pill--paper'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === 0));
@@ -212,9 +216,11 @@
   }
   showCase(0);
 
+  }
+
   /* ---------- Форма ---------- */
   const form = $('[data-form]');
-  form.addEventListener('submit', e => { e.preventDefault(); form.classList.add('is-sent'); });
+  if (form) form.addEventListener('submit', e => { e.preventDefault(); form.classList.add('is-sent'); });
 
   typograph(document.body);
   observe(document);

@@ -1,0 +1,15 @@
+/* Переключатель шрифта на странице сравнения: карточка-плашка в её стиле */
+.fsw { display: grid; gap: 8px; background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); padding: 12px; z-index: 5; font-family: "Montserrat", system-ui, sans-serif; }
+.fsw__t { font-size: 11px; letter-spacing: .02em; color: var(--muted); font-family: "Montserrat", system-ui, sans-serif; }
+.fsw__list { display: flex; flex-wrap: wrap; gap: 4px; }
+.fsw button { padding: 6px 12px; border-radius: 100px; border: 1px solid var(--line-ink); font-size: 13px; line-height: 1.2; color: var(--ink); white-space: nowrap; transition: background .25s, color .25s, border-color .25s; }
+.fsw button:hover { border-color: var(--ink); }
+.fsw button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.fsw--hero { position: relative; margin: 16px var(--pad) 24px; }
+.fsw--hs { margin-top: 12px; }
+@media (min-width: 1024px) {
+  .fsw--hero { position: absolute; right: calc(24 * var(--u)); bottom: calc(26 * var(--hu)); margin: 0; width: calc(430 * var(--hu)); min-width: 400px; }
+  .fsw-row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-right: calc(62 * var(--u)); }
+  .fsw--hs { margin: 0; grid-template-columns: auto 1fr; align-items: center; padding: 8px 8px 8px 16px; box-shadow: none; background: transparent; }
+  .fsw--hs .fsw__list { flex-wrap: nowrap; }
+}
