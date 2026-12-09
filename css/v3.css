@@ -212,3 +212,112 @@ body[data-hero="2"] { --hl: #fff; --hr: #fff; }
 @media (min-width: 1024px) { .k3__btn { right: calc(86 * var(--u)); } }
 @media (max-width: 1023px) { [data-k3]:not(.is-zoom) .k3__lbl { opacity: 0; } }
 @media (max-width: 1023px) { .pass4__fact { align-content: start; gap: 14px; } .pass4__fact p br { display: none; } }
+
+/* ---------- 10.12 · две версии шрифта ----------
+   по умолчанию: Montserrat — заголовки и логотип, Wix Madefor — тексты и цифры
+   ?type=wix   : Wix Madefor везде (логотип остаётся Montserrat) */
+:root { --wix: "Wix Madefor Display", "Montserrat", system-ui, sans-serif; --mont: "Montserrat", system-ui, sans-serif; }
+body { font-family: var(--wix); }
+h1, h2, h3, .h1, .h2, .h3, .h2-4, .h3-4, .hero-b4__title, .hero-c__title, .hero-d__title, .logo__word { font-family: var(--mont); }
+html[data-type="wix"] h1, html[data-type="wix"] h2, html[data-type="wix"] h3, html[data-type="wix"] .h1, html[data-type="wix"] .h2,
+html[data-type="wix"] .h3, html[data-type="wix"] .h2-4, html[data-type="wix"] .h3-4, html[data-type="wix"] .hero-b4__title,
+html[data-type="wix"] .hero-c__title, html[data-type="wix"] .hero-d__title { font-family: var(--wix); }
+
+/* ---------- панель «3D-проект»: ракурсы одной кухни ---------- */
+.panel__view { display: none; margin: 0; }
+.offer__h { font-size: 20px; line-height: 1.2; font-weight: 600; text-transform: uppercase; font-family: var(--mont); }
+html[data-type="wix"] .offer__h { font-family: var(--wix); }
+@media (min-width: 1024px) {
+  .panel__view { display: grid; gap: calc(8 * var(--u)); position: absolute; left: calc(330 * var(--u)); top: calc(300 * var(--u)); width: calc(200 * var(--u)); z-index: 2;
+    background: var(--card); box-shadow: var(--shadow); border-radius: var(--radius); padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(12 * var(--u)); }
+  .panel__view img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .panel__view .cnt-xs { font-size: calc(11 * var(--u)); }
+  .offer--proj .offer__h { font-size: calc(20 * var(--u)); }
+}
+
+/* ==========================================================
+   10.12 · меню-капсула как у референса: бесцветное стекло, лёгкое размытие,
+   цвет текста подстраивается под то, что под ним (js: --hl / --hr)
+   ========================================================== */
+.site-header, .site-header.is-scrolled { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; padding: 10px; }
+.hdr, .site-header.is-scrolled .hdr { border-radius: 100px; padding: 10px 10px 10px 28px;
+  background: rgba(255, 255, 255, var(--glass-a, .16)); -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15);
+  transition: background .5s var(--ease), padding .4s var(--ease); }
+.site-header.is-scrolled .logo { color: var(--hl); }
+.site-header.is-scrolled .hdr__nav { color: var(--hl); }
+.site-header.is-scrolled .hdr__right { color: var(--hr); }
+.site-header .logo, .hdr__nav, .hdr__right { transition: color .45s var(--ease); }
+.site-header.is-scrolled .logo__desc { display: block; opacity: .75; max-height: none; }
+.site-header.is-scrolled .status { display: inline-flex; }
+@media (min-width: 1024px) {
+  .site-header, .site-header.is-scrolled { padding: calc(14 * var(--u)) calc(24 * var(--u)); }
+  .hdr, .site-header.is-scrolled .hdr { width: auto; max-width: calc(1392 * var(--u)); padding: calc(10 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)) calc(32 * var(--u)); }
+}
+
+/* ==========================================================
+   10.12 · каталог как у референса: плашка-студия, имя + цвета, цена
+   ========================================================== */
+.kat__head { display: grid; gap: 14px; margin-bottom: 32px; }
+.kat__grid { display: grid; gap: 40px; }
+.kc { display: grid; gap: 10px; color: var(--ink); }
+.kc__img { position: relative; overflow: hidden; background: color-mix(in srgb, var(--paper) 92%, #000); aspect-ratio: 4 / 3; }
+.kc__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s var(--ease), transform 1.2s var(--ease-out); }
+.kc__near { opacity: 0; transform: scale(1.04); }
+.kc:hover .kc__near { opacity: 1; transform: none; }
+.kc:hover .kc__far { transform: scale(1.03); }
+.kc__tag { position: absolute; left: 16px; bottom: 16px; }
+.kc__row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; }
+.kc__name { font-size: 18px; font-weight: 500; }
+.kc__sw { display: inline-flex; gap: 5px; }
+.kc__sw i { width: 14px; height: 14px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.kc__price { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.kat__all, .kat__own-act { display: flex; align-items: center; gap: 4px; }
+.kat__btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 100px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; transition: background .3s; }
+.kat__btn:hover { background: #34312c; }
+.kat__arr { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow); font-size: 18px; transition: transform .3s var(--ease); }
+.kat__arr:hover { transform: rotate(45deg); }
+.kat__arr--l:hover { transform: rotate(-12deg); }
+.kat__own { display: grid; gap: 24px; margin-top: 72px; }
+.kat__own-text { display: grid; gap: 16px; align-content: center; }
+.kat__own-p { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 34ch; }
+.kat__own-act { margin-top: 8px; }
+.kat__own-img { aspect-ratio: 16 / 10; overflow: hidden; background: color-mix(in srgb, var(--paper) 92%, #000); }
+.kat__own-img img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .kat__head { margin-bottom: calc(56 * var(--u)); gap: calc(14 * var(--u)); }
+  .kat__grid { display: grid; grid-template-columns: 55fr 13fr 32fr; grid-template-rows: auto auto; column-gap: 0; row-gap: calc(90 * var(--u)); align-items: start; }
+  .kc--a { grid-column: 1; }
+  .kc--b { grid-column: 3; margin-top: calc(-120 * var(--u)); }
+  .kc--b .kc__img { aspect-ratio: 465 / 560; }
+  .kc--c { grid-column: 1 / -1; width: calc(1180 * var(--u)); justify-self: center; }
+  .kc--c .kc__img { aspect-ratio: 1180 / 560; }
+  .kat__all { grid-column: 1 / -1; justify-self: end; margin-top: calc(-170 * var(--u)); margin-right: calc(-14 * var(--u)); position: relative; z-index: 2; }
+  .kc__name { font-size: calc(18 * var(--u)); }
+  .kc__price { font-size: calc(22 * var(--u)); }
+  .kc__tag { left: calc(20 * var(--u)); bottom: calc(20 * var(--u)); }
+  .kat__own { grid-template-columns: 42fr 58fr; gap: calc(60 * var(--u)); margin-top: calc(130 * var(--u)); }
+  .kat__own-p { font-size: calc(16 * var(--u)); }
+}
+
+/* ==========================================================
+   10.12 · 3D-кухня: закреплённый экран, кадры Blender меняются по прокрутке
+   ========================================================== */
+.k3d { position: relative; height: 320svh; background: var(--paper); }
+.k3d__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; align-content: center; gap: 24px; padding: 90px 20px 24px; }
+.k3d__title { font-family: var(--mont); font-weight: 500; font-size: var(--h2); line-height: 1.12; letter-spacing: -.01em; margin-top: 12px; }
+html[data-type="wix"] .k3d__title { font-family: var(--wix); }
+.k3d__p { font-size: 16px; line-height: 1.5; color: var(--muted); max-width: 40ch; margin-top: 14px; }
+.k3d__act { display: flex; align-items: center; gap: 4px; margin-top: 24px; }
+.k3d__text { position: relative; z-index: 2; }
+.k3d__stage { position: relative; z-index: 1; }
+.k3d__cv { width: 100%; height: auto; aspect-ratio: 16 / 10; display: block; cursor: grab; touch-action: pan-y; transform: scale(var(--k3d-s, 1)); transform-origin: 0% 60%; }
+.k3d__cv:active { cursor: grabbing; }
+.k3d__hint { display: flex; align-items: center; gap: 12px; color: var(--muted); white-space: nowrap; }
+.k3d__bar { width: 120px; height: 2px; background: color-mix(in srgb, var(--ink) 12%, transparent); position: relative; }
+.k3d__bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--k3d-p, 0) * 100%); background: var(--ink); }
+@media (min-width: 1024px) {
+  .k3d__pin { grid-template-columns: calc(470 * var(--u)) 1fr; align-items: center; gap: 0; padding: calc(80 * var(--u)) 0 0 calc(92 * var(--u)); }
+  .k3d__p { font-size: calc(17 * var(--u)); }
+  .k3d__stage { margin-left: calc(40 * var(--u)); margin-right: calc(-40 * var(--u)); }
+  .k3d__hint { position: absolute; right: calc(110 * var(--u)); bottom: calc(-10 * var(--u)); }
+}

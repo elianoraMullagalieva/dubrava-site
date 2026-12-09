@@ -69,3 +69,79 @@
     scene.addEventListener('pointerleave', () => { scene.style.setProperty('--rx', '0deg'); scene.style.setProperty('--ry', '0deg'); });
   }
 })();
+
+/* Меню-капсула: цвет текста по тому, что под шапкой (фото → белый, бумага → тёмный) */
+(() => {
+  const hdr = document.querySelector('.site-header'), cap = hdr && hdr.querySelector('.hdr');
+  if (!cap) return;
+  const DARK = '.hero-b4__photo, .hero-c__frame, .hero-d__photo, .hero-a__photo, .panel__photo, .k3__scene, .kc__img, .kat__own-img, img, video, canvas, [data-tone="dark"]';
+  function toneAt(x, y) {
+    for (const el of document.elementsFromPoint(x, y)) {
+      if (hdr.contains(el)) continue;
+      if (el.closest('[data-tone="light"]')) return 'light';
+      if (el.matches(DARK) || el.closest(DARK)) return 'dark';
+      const bg = getComputedStyle(el).backgroundColor, m = bg.match(/[\d.]+/g);
+      if (m && (m.length < 4 || Number(m[3]) > .5)) return 'light';
+    }
+    return 'light';
+  }
+  let raf = 0;
+  /* тёмная зона, только если почти весь участок под текстом тёмный: на краю фото текст остаётся тёмным, а стекло плотнее */
+  function zone(x0, x1, r) {
+    let dark = 0, n = 0;
+    for (const fx of [0, .5, 1]) for (const fy of [.2, .5, .8]) { n++; if (toneAt(x0 + (x1 - x0) * fx, r.top + r.height * fy) === 'dark') dark++; }
+    return dark / n;
+  }
+  function update() {
+    raf = 0;
+    const r = cap.getBoundingClientRect();
+    const l = zone(r.left + 16, r.left + 200, r), rr = zone(r.right - 330, r.right - 70, r);
+    const ink = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#1d1a16';
+    document.body.style.setProperty('--hl', l > .85 ? '#fff' : ink);
+    document.body.style.setProperty('--hr', rr > .85 ? '#fff' : ink);
+    const mixed = (l > .15 && l <= .85) || (rr > .15 && rr <= .85);
+    cap.style.setProperty('--glass-a', mixed ? '.62' : (l > .85 && rr > .85) ? '.12' : '.42');
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('load', req);
+  update();
+})();
+
+/* 3D-кухня: кадры облёта из Blender. Прокрутка через закреплённый экран = поворот,
+   плюс можно тянуть мышью/пальцем. Кадры грузятся заранее, рисуются в canvas. */
+(() => {
+  const sec = document.querySelector('[data-k3d]');
+  if (!sec) return;
+  const cv = sec.querySelector('canvas'), ctx = cv.getContext('2d');
+  const N = +sec.dataset.frames, base = sec.dataset.src;
+  const imgs = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${base}${String(i).padStart(3, '0')}.webp`; return im; });
+  let cur = -1, drag = 0, startX = 0, startDrag = 0;
+  function draw(i) {
+    i = Math.max(0, Math.min(N - 1, Math.round(i)));
+    if (i === cur || !imgs[i].complete || !imgs[i].naturalWidth) return;
+    cur = i; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(imgs[i], 0, 0, cv.width, cv.height);
+  }
+  function progress() {
+    const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
+    return Math.max(0, Math.min(1, -r.top / total));
+  }
+  let raf = 0;
+  function update() {
+    raf = 0;
+    const p = progress();
+    sec.style.setProperty('--k3d-p', p.toFixed(3));
+    sec.style.setProperty('--k3d-s', (1.08 - .08 * Math.min(1, p * 1.6)).toFixed(3));   // камера отъезжает в начале
+    draw(p * (N - 1) + drag);
+  }
+  const req = () => { if (!raf) raf = requestAnimationFrame(update); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
+  imgs[0].onload = () => { cur = -1; req(); };
+  imgs.forEach(im => im.addEventListener('load', req));
+  cv.addEventListener('pointerdown', e => { startX = e.clientX; startDrag = drag; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!cv.hasPointerCapture(e.pointerId)) return;
+    drag = startDrag + (e.clientX - startX) / cv.clientWidth * N * 1.2;
+    const p = progress() * (N - 1); drag = Math.max(-p, Math.min(N - 1 - p, drag)); cur = -1; req();
+  });
+  req();
+})();

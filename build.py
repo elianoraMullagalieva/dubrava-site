@@ -3,9 +3,14 @@ index.html — вариант 2 (фото), hero-1/3/4.html — остальны
 import re, pathlib
 here = pathlib.Path(__file__).parent
 src = (here / 'src.html').read_text()
-pages = {'2': 'index.html', '1': 'hero-1.html', '3': 'hero-3.html', '4': 'hero-4.html'}
+pages = {'2': 'index.html', '1': 'hero-1.html', '3': 'hero-3.html', '4': 'hero-4.html', 'c': 'concept.html'}
 for keep, name in pages.items():
     s = src
+    # 3D-блок пока только в концепте
+    s = re.sub(r'<!--3d-->\n?(.*?)<!--/3d-->\n?', (lambda m: m.group(1)) if keep == 'c' else '', s, flags=re.S)
+    if keep == 'c':
+        keep = '2'
+        s = s.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — концепт: меню, карточки, 3D</title>')
     for v in '1234':
         pat = re.compile(rf'<!--hero:{v}-->\n?(.*?)<!--/hero:{v}-->\n?', re.S)
         s = pat.sub((lambda m: m.group(1)) if v == keep else '', s)
@@ -33,9 +38,9 @@ s = s.replace('<section class="hs" id="benefits" data-hs aria-label="Выгод�
 s = _re.sub(r'<div class="a4-box"><div class="prog" aria-hidden="true">(.*?)</div></div>',
             lambda m: f'<div class="a4-box fsw-row"><div class="prog" aria-hidden="true">{m.group(1)}</div>{switch("hs", "шрифт · блок 2")}</div>', s, count=1, flags=_re.S)
 fam = '&'.join('family=' + f.replace(' ', '+') + ':wght@400;500;600' for f, _ in FONTS[1:])
-s = s.replace('<link rel="stylesheet" href="css/v3.css?v=1">',
-              f'<link rel="stylesheet" href="css/v3.css?v=1">\n  <link href="https://fonts.googleapis.com/css2?{fam}&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="css/fonts.css?v=1">')
-s = s.replace('<script src="js/v3.js?v=1"></script>', '<script src="js/v3.js?v=1"></script>\n<script src="js/fonts.js?v=1"></script>')
+s = _re.sub(r'<link rel="stylesheet" href="css/v3.css\?v=\d+">', lambda m:
+              m.group(0) + f'\n  <link href="https://fonts.googleapis.com/css2?{fam}&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="css/fonts.css?v=1">', s, count=1)
+s = _re.sub(r'<script src="js/v3.js\?v=\d+"></script>', lambda m: m.group(0) + '\n<script src="js/fonts.js?v=1"></script>', s, count=1)
 s = s.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — шрифты на блоках 1–2</title>')
 (here / 'fonts.html').write_text(s)
 print('fonts.html', len(s))

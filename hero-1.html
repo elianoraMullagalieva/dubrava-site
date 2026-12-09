@@ -7,7 +7,10 @@
   <meta name="description" content="Кухни на заказ за 21 день с гарантией 5 лет. Своя фабрика в Подмосковье, цена в договоре не меняется.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Wix+Madefor+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
+  </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
     (function () {
@@ -22,7 +25,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=1">
+  <link rel="stylesheet" href="css/v3.css?v=6">
 </head>
 <body data-hero="1">
 
@@ -170,13 +173,19 @@
           </div>
         </div>
         <div class="panel__photo">
-          <img src="img/a4/panel3-bordo.png" width="1536" height="1024" loading="lazy" alt="Светлая кухня с каменным островом и бордовой нишей">
+          <img src="img/bordo-polubokom.png" width="960" height="1280" loading="lazy" alt="Проект бордовой кухни: остров из камня, рифлёные фасады, ниша-арка">
+          <span class="pill4 pill4--photo"><i></i>ракурс 01 · общий вид</span>
         </div>
-        <div class="offer">
-          <div class="offer__photo"><img src="img/a4/offer3.png" width="1536" height="1024" loading="lazy" alt=""></div>
-          <span class="cnt-xs">03 / 03</span>
-          <span class="num4">0 ₽</span>
-          <p class="txt-s">3D-проект кухни<br>за 1 день — до оплаты</p>
+        <!-- второй ракурс той же кухни: заходит на фото слева, как в презентации дизайнера -->
+        <figure class="panel__view">
+          <img src="img/bordo-noch.png" width="1536" height="1024" loading="lazy" alt="Та же кухня вечером, вид от острова">
+          <figcaption class="cnt-xs">ракурс 02 · вечер</figcaption>
+        </figure>
+        <div class="offer offer--proj">
+          <div class="offer__photo"><img src="img/bordo-utro-shtora.png" width="1536" height="1024" loading="lazy" alt="Та же кухня утром, вид от окна"></div>
+          <span class="cnt-xs">ракурс 03 · утро</span>
+          <p class="offer__h">3D-проект<br>вашей кухни</p>
+          <p class="txt-s">3–5 ракурсов за 1 день —<br>до оплаты</p>
           <a class="btn4" href="#calc">Получить 3D-проект <span>→</span></a>
         </div>
       </article>
@@ -186,6 +195,7 @@
     <div class="a4-box"><div class="prog" aria-hidden="true"><b data-hs-num>01</b><span class="prog__seg"><i></i><i></i><i></i></span><b class="muted4">03</b><span class="prog__hint">листайте&nbsp;&nbsp;→</span></div></div>
   </div>
 </section>
+
 
 <!-- ===================== 03 · ЧТО В ЦЕНЕ · кухня с точками (v3) ===================== -->
 <section class="k3" id="no-extra" aria-label="Цена из договора не меняется">
@@ -232,66 +242,59 @@
 </section>
 
 <!-- ===================== 03 · КАТАЛОГ ===================== -->
-<section class="section section--line" id="catalog">
+<section class="section kat" id="catalog">
   <div class="container">
-    <div class="sec-head">
-      <div class="reveal">
-        <div class="sec-label"><span class="cnt-s">(04)&nbsp;&nbsp;каталог</span></div>
-        <h2 class="h2-4 sec-head__title">Готовые кухни — <br>подгоним под ваш размер</h2>
-      </div>
-      <a class="link reveal" data-delay="2" href="#catalog">Весь каталог · 24 кухни <svg><use href="#i-arrow-ur"/></svg></a>
+    <div class="kat__head reveal">
+      <div class="sec-label"><span class="cnt-s">(04)&nbsp;&nbsp;каталог</span></div>
+      <h2 class="h2-4">Готовые кухни — <br>подгоним под ваш размер</h2>
     </div>
-
-    <div class="filters reveal" role="group" aria-label="Планировка">
-      <button class="pill pill--dark" aria-pressed="true">Все кухни</button>
-      <button class="pill pill--paper" aria-pressed="false">Прямые</button>
-      <button class="pill pill--paper" aria-pressed="false">Угловые</button>
-      <button class="pill pill--paper" aria-pressed="false">П‑образные</button>
-      <button class="pill pill--paper" aria-pressed="false">С островом</button>
+    <div class="kat__grid">
+      <a class="kc kc--a reveal" href="#calc">
+        <div class="kc__img">
+          <img class="kc__far" src="img/oliva-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня «Оливка и дерево», общий план">
+          <img class="kc__near" src="img/oliva-ostrov.png" width="1536" height="1024" loading="lazy" alt="Кухня «Оливка и дерево», деталь">
+          <span class="pill4 pill4--photo kc__tag"><i></i>с островом · 3,6 м</span>
+        </div>
+        <div class="kc__row">
+          <p class="kc__name">Оливка и дерево</p>
+          <span class="kc__sw" aria-label="Цвета: орех, оливковая плитка, травертин"><i style="background:#6f6b48"></i><i style="background:#7a5a3c"></i><i style="background:#d9d0c2"></i></span>
+        </div>
+        <p class="kc__price">от 249 000 ₽</p>
+      </a>
+      <a class="kc kc--b reveal" href="#calc">
+        <div class="kc__img">
+          <img class="kc__far" src="img/terra-polubokom.png" width="960" height="1280" loading="lazy" alt="Кухня «Терракота и камень», общий план">
+          <img class="kc__near" src="img/terra-ostrov.png" width="1536" height="1024" loading="lazy" alt="Кухня «Терракота и камень», деталь">
+          <span class="pill4 pill4--photo kc__tag"><i></i>с островом · 4,2 м</span>
+        </div>
+        <div class="kc__row">
+          <p class="kc__name">Терракота и камень</p>
+          <span class="kc__sw" aria-label="Цвета: терракотовая плитка, камень, орех"><i style="background:#a5553a"></i><i style="background:#cfc6b8"></i><i style="background:#6e4f37"></i></span>
+        </div>
+        <p class="kc__price">от 286 000 ₽</p>
+      </a>
+      <a class="kc kc--c reveal" href="#calc">
+        <div class="kc__img">
+          <img class="kc__far" src="img/bordo-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня «Беж и бордо», общий план">
+          <img class="kc__near" src="img/bordo-ostrov.png" width="1536" height="1024" loading="lazy" alt="Кухня «Беж и бордо», деталь">
+          <span class="pill4 pill4--photo kc__tag"><i></i>с островом · 4,8 м</span>
+        </div>
+        <div class="kc__row">
+          <p class="kc__name">Беж и бордо</p>
+          <span class="kc__sw" aria-label="Цвета: бордовая плитка, камень, латунь"><i style="background:#5e1a1c"></i><i style="background:#cdbfae"></i><i style="background:#b08a4e"></i></span>
+        </div>
+        <p class="kc__price">от 412 000 ₽</p>
+      </a>
+      <div class="kat__all reveal"><a class="kat__btn" href="#calc">Весь каталог · 24 кухни</a><a class="kat__arr" href="#calc" aria-label="Весь каталог">↗</a></div>
     </div>
-
-    <div class="catalog">
-      <a class="kitchen reveal" href="#calc">
-        <div class="kitchen__img">
-          <img class="img-far" src="img/oliva-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня «Оливка и дерево», общий план">
-          <img class="img-near" src="img/oliva-ostrov.png" width="1536" height="1024" loading="lazy" alt="Кухня «Оливка и дерево», остров крупнее">
-          <span class="pill pill--photo"><i class="sq"></i>с островом · 3,6 м</span>
-        </div>
-        <div class="kitchen__row">
-          <div><p class="kitchen__name">Оливка и дерево</p><p class="kitchen__mat">орех, оливковая плитка, травертин</p></div>
-          <p class="kitchen__price"><b>от 249 000 ₽</b><span class="link">Подробнее <svg><use href="#i-arrow-ur"/></svg></span></p>
-        </div>
-      </a>
-      <a class="kitchen reveal" data-delay="1" href="#calc">
-        <div class="kitchen__img">
-          <img class="img-far" src="img/terra-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня «Терракота и камень», общий план">
-          <img class="img-near" src="img/terra-ostrov.png" width="1536" height="1024" loading="lazy" alt="Кухня «Терракота и камень», столешница крупнее">
-          <span class="pill pill--photo"><i class="sq"></i>с островом · 4,2 м</span>
-        </div>
-        <div class="kitchen__row">
-          <div><p class="kitchen__name">Терракота и камень</p><p class="kitchen__mat">терракотовая плитка, камень, орех</p></div>
-          <p class="kitchen__price"><b>от 286 000 ₽</b><span class="link">Подробнее <svg><use href="#i-arrow-ur"/></svg></span></p>
-        </div>
-      </a>
-      <a class="kitchen reveal" href="#calc">
-        <div class="kitchen__img">
-          <img class="img-far" src="img/bordo-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня «Беж и бордо», общий план">
-          <img class="img-near" src="img/bordo-polubokom.png" width="960" height="1280" loading="lazy" alt="Кухня «Беж и бордо», остров и арка крупнее">
-          <span class="pill pill--photo"><i class="sq"></i>с островом · 4,8 м</span>
-        </div>
-        <div class="kitchen__row">
-          <div><p class="kitchen__name">Беж и бордо</p><p class="kitchen__mat">бордовая плитка, камень, латунь</p></div>
-          <p class="kitchen__price"><b>от 412 000 ₽</b><span class="link">Подробнее <svg><use href="#i-arrow-ur"/></svg></span></p>
-        </div>
-      </a>
-      <div class="kitchen kitchen--cta reveal" data-delay="1">
-        <svg class="picto" viewBox="0 0 48 48" aria-hidden="true"><use href="#p-3d"/></svg>
-        <div style="display:grid;gap:1rem">
-          <h3>Не нашли свою кухню?</h3>
-          <p class="muted measure">Нарисуем 3D-проект по вашим размерам за 1 день — до оплаты и бесплатно.</p>
-        </div>
-        <a class="btn btn--dark" href="#calc" style="justify-self:start">Получить 3D-проект <svg><use href="#i-arrow"/></svg></a>
+    <!-- «не нашли свою»: как блок конфигуратора у референса — текст слева, кадр справа -->
+    <div class="kat__own reveal">
+      <div class="kat__own-text">
+        <h3 class="h3-4">Не нашли свою кухню? <br>Соберём по вашим размерам</h3>
+        <p class="kat__own-p">Нарисуем 3D-проект за 1 день — до оплаты и бесплатно. Поправите его вместе с дизайнером.</p>
+        <div class="kat__own-act"><a class="kat__btn" href="#calc">Собрать свою кухню</a><a class="kat__arr kat__arr--l" href="#calc" aria-label="Собрать свою кухню">✎</a></div>
       </div>
+      <div class="kat__own-img"><img src="img/bordo-sverhu.png" width="1536" height="1024" loading="lazy" alt="Остров бордовой кухни сверху: столешница из камня"></div>
     </div>
   </div>
 </section>
@@ -462,6 +465,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=1"></script>
+<script src="js/v3.js?v=4"></script>
 </body>
 </html>

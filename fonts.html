@@ -7,7 +7,10 @@
   <meta name="description" content="Кухни на заказ за 21 день с гарантией 5 лет. Своя фабрика в Подмосковье, цена в договоре не меняется.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Wix+Madefor+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
+  </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
     (function () {
@@ -22,7 +25,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=1">
+  <link rel="stylesheet" href="css/v3.css?v=6">
   <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&family=Onest:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=Raleway:wght@400;500;600&family=Unbounded:wght@400;500;600&family=Manrope:wght@400;500;600&family=Wix+Madefor+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/fonts.css?v=1">
 </head>
@@ -181,13 +184,19 @@
           </div>
         </div>
         <div class="panel__photo">
-          <img src="img/a4/panel3-bordo.png" width="1536" height="1024" loading="lazy" alt="Светлая кухня с каменным островом и бордовой нишей">
+          <img src="img/bordo-polubokom.png" width="960" height="1280" loading="lazy" alt="Проект бордовой кухни: остров из камня, рифлёные фасады, ниша-арка">
+          <span class="pill4 pill4--photo"><i></i>ракурс 01 · общий вид</span>
         </div>
-        <div class="offer">
-          <div class="offer__photo"><img src="img/a4/offer3.png" width="1536" height="1024" loading="lazy" alt=""></div>
-          <span class="cnt-xs">03 / 03</span>
-          <span class="num4">0 ₽</span>
-          <p class="txt-s">3D-проект кухни<br>за 1 день — до оплаты</p>
+        <!-- второй ракурс той же кухни: заходит на фото слева, как в презентации дизайнера -->
+        <figure class="panel__view">
+          <img src="img/bordo-noch.png" width="1536" height="1024" loading="lazy" alt="Та же кухня вечером, вид от острова">
+          <figcaption class="cnt-xs">ракурс 02 · вечер</figcaption>
+        </figure>
+        <div class="offer offer--proj">
+          <div class="offer__photo"><img src="img/bordo-utro-shtora.png" width="1536" height="1024" loading="lazy" alt="Та же кухня утром, вид от окна"></div>
+          <span class="cnt-xs">ракурс 03 · утро</span>
+          <p class="offer__h">3D-проект<br>вашей кухни</p>
+          <p class="txt-s">3–5 ракурсов за 1 день —<br>до оплаты</p>
           <a class="btn4" href="#calc">Получить 3D-проект <span>→</span></a>
         </div>
       </article>
@@ -198,6 +207,7 @@
   </div>
 </section>
 
+
 </main>
 
 <!-- ===================== ФУТЕР ===================== -->
@@ -206,7 +216,7 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=1"></script>
+<script src="js/v3.js?v=4"></script>
 <script src="js/fonts.js?v=1"></script>
 </body>
 </html>
