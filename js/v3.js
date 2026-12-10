@@ -108,19 +108,48 @@
 })();
 
 /* 3D-кухня: кадры облёта из Blender. Прокрутка через закреплённый экран = поворот,
-   плюс можно тянуть мышью/пальцем. Кадры грузятся заранее, рисуются в canvas. */
+   плюс можно тянуть мышью/пальцем. Плюсики стоят там, где Blender посчитал ящик в каждом кадре.
+   Нажали плюсик: кухня доворачивается к нужному ракурсу, играет подлёт камеры с открытием, появляется карточка. */
 (() => {
-  const sec = document.querySelector('[data-k3d]');
+  const sec = document.querySelector('section[data-k3d]');
   if (!sec) return;
   const cv = sec.querySelector('canvas'), ctx = cv.getContext('2d');
-  const N = +sec.dataset.frames, base = sec.dataset.src;
-  const imgs = Array.from({ length: N }, (_, i) => { const im = new Image(); im.decoding = 'async'; im.src = `${base}${String(i).padStart(3, '0')}.webp`; return im; });
-  let cur = -1, drag = 0, startX = 0, startDrag = 0;
-  function draw(i) {
-    i = Math.max(0, Math.min(N - 1, Math.round(i)));
-    if (i === cur || !imgs[i].complete || !imgs[i].naturalWidth) return;
-    cur = i; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(imgs[i], 0, 0, cv.width, cv.height);
+  const N = +sec.dataset.frames, base = sec.dataset.src, hotBase = sec.dataset.hot;
+  const pad = i => String(i).padStart(3, '0');
+  const load = src => { const im = new Image(); im.decoding = 'async'; im.src = src; return im; };
+  const imgs = Array.from({ length: N }, (_, i) => load(`${base}${pad(i)}.webp`));
+  const INFO = {
+    cutlery: ['01', 'Приборы', 'Лоток из дуба на пять отсеков: у каждой вилки и ложки своё место'],
+    pans:    ['02', 'Сковородки', 'Глубокий ящик под варочной панелью, выдерживает до 70 кг'],
+    dishes:  ['03', 'Посуда', 'Тарелки стоят стопками между штырями и не гремят, когда ящик закрывается'],
+    oven:    ['04', 'Духовка', 'На уровне глаз: не нужно наклоняться, чтобы достать противень'],
+    micro:   ['05', 'Микроволновка', 'Над духовкой, в одной колонне, с подсветкой внутри'],
+  };
+  const marks = [...sec.querySelectorAll('.k3d__m')];
+  const listBtns = [...sec.querySelectorAll('.k3d__list [data-open]')];
+  const card = sec.querySelector('[data-k3d-card]');
+  let meta = null, hot = {};
+  fetch(`${hotBase}hot.json`).then(r => r.json()).then(m => { meta = m; placeMarks(fpos); }).catch(() => {});
+  const preload = k => (meta && !hot[k]) ? (hot[k] = Array.from({ length: meta.n }, (_, i) => load(`${hotBase}${k}/h${pad(i)}.webp`))) : hot[k];
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting && meta) { Object.keys(INFO).forEach(preload); ob.disconnect(); } }, { rootMargin: '400px' }).observe(sec);
+
+  let shown = null, drag = 0, startX = 0, startDrag = 0, fpos = 0, mode = 'orbit', openKey = null, pOpen = 0;
+  const ok = im => im && im.complete && im.naturalWidth;
+  function paint(im, key) {
+    if (key === shown || !ok(im)) return;
+    shown = key; ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0, cv.width, cv.height);
   }
+  function placeMarks(f) {
+    if (!meta) return;
+    const i0 = Math.max(0, Math.min(N - 1, Math.floor(f))), i1 = Math.min(N - 1, i0 + 1), t = f - i0;
+    marks.forEach(m => {
+      const P = meta.hot[m.dataset.open].pts, a = P[i0], b = P[i1];
+      m.style.left = ((a[0] + (b[0] - a[0]) * t) * 100).toFixed(2) + '%';
+      m.style.top = ((a[1] + (b[1] - a[1]) * t) * 100).toFixed(2) + '%';
+      m.classList.toggle('is-hid', !(t < .5 ? a[2] : b[2]));
+    });
+  }
+  function drawOrbit(f) { const i = Math.round(f); paint(imgs[i], 'o' + i); placeMarks(f); }
   function progress() {
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     return Math.max(0, Math.min(1, -r.top / total));
@@ -130,18 +159,77 @@
     raf = 0;
     const p = progress();
     sec.style.setProperty('--k3d-p', p.toFixed(3));
-    sec.style.setProperty('--k3d-s', (1.08 - .08 * Math.min(1, p * 1.6)).toFixed(3));   // камера отъезжает в начале
-    draw(p * (N - 1) + drag);
+    if (mode === 'orbit') {
+      sec.style.setProperty('--k3d-s', (1.08 - .08 * Math.min(1, p * 1.6)).toFixed(3));   // камера отъезжает в начале
+      fpos = Math.max(0, Math.min(N - 1, p * (N - 1) + drag));
+      drawOrbit(fpos);
+    } else if (mode === 'open' && Math.abs(p - pOpen) > .03) close(true);                 // ушли прокруткой — закрываем
   }
   const req = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req);
-  imgs[0].onload = () => { cur = -1; req(); };
-  imgs.forEach(im => im.addEventListener('load', req));
-  cv.addEventListener('pointerdown', e => { startX = e.clientX; startDrag = drag; cv.setPointerCapture(e.pointerId); });
+  imgs.forEach(im => im.addEventListener('load', () => { if (mode === 'orbit') { shown = null; req(); } }));
+
+  // доворот облёта к нужному кадру
+  const tween = (a, b) => new Promise(res => {
+    const d = Math.min(700, 180 + Math.abs(b - a) * 16), t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / d), e = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      fpos = a + (b - a) * e; drawOrbit(fpos); t < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+  // проигрыш серии кадров; ждёт, если кадр ещё грузится
+  const play = (list, k, from, to, fps) => new Promise(res => {
+    let i = from, last = 0; const dir = to >= from ? 1 : -1;
+    paint(list[i], k + i);
+    const step = now => {
+      if (now - last >= 1000 / fps && i !== to) {
+        const ni = i + dir, im = list[ni];
+        if (im.complete) { i = ni; last = now; paint(im, k + i); }
+      }
+      i === to ? res() : requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  });
+  function setPressed(k) { listBtns.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.open === k))); }
+  async function open(k) {
+    if (!meta || !INFO[k]) return;
+    if (mode === 'open') { if (k === openKey) return close(); await close(); }
+    if (mode !== 'orbit') return;
+    mode = 'busy'; sec.classList.add('is-busy'); setPressed(k);
+    const list = preload(k), b = meta.hot[k].base;
+    // пока кухня доворачивается, догружаем всю серию — подлёт играет без рывков
+    const ready = Promise.race([Promise.all(list.map(im => im.decode().catch(() => {}))), new Promise(r => setTimeout(r, 6000))]);
+    await tween(fpos, b);
+    await ready;
+    await play(list, k, 0, meta.n - 1, 30);
+    const [n, h, t] = INFO[k];
+    card.querySelector('[data-card-n]').textContent = n;
+    card.querySelector('[data-card-h]').textContent = h;
+    card.querySelector('[data-card-p]').textContent = t;
+    card.hidden = false;
+    openKey = k; pOpen = progress(); mode = 'open'; sec.classList.remove('is-busy'); sec.classList.add('is-open');
+  }
+  async function close(fast) {
+    if (mode !== 'open') return;
+    const k = openKey, b = meta.hot[k].base;
+    mode = 'busy'; card.hidden = true; sec.classList.remove('is-open'); sec.classList.add('is-busy'); setPressed(null);
+    await play(hot[k], k, meta.n - 1, 0, fast ? 90 : 48);
+    drag = b - progress() * (N - 1);           // остаёмся на том же ракурсе, дальше крутится от него
+    openKey = null; mode = 'orbit'; sec.classList.remove('is-busy'); shown = null; req();
+  }
+  sec.querySelectorAll('[data-open]').forEach(el => {
+    el.addEventListener('click', () => open(el.dataset.open));
+    el.addEventListener('pointerenter', () => preload(el.dataset.open));
+  });
+  sec.querySelector('[data-k3d-close]').addEventListener('click', () => close());
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  cv.addEventListener('pointerdown', e => { if (mode !== 'orbit') return; startX = e.clientX; startDrag = drag; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
-    if (!cv.hasPointerCapture(e.pointerId)) return;
+    if (mode !== 'orbit' || !cv.hasPointerCapture(e.pointerId)) return;
     drag = startDrag + (e.clientX - startX) / cv.clientWidth * N * 1.2;
-    const p = progress() * (N - 1); drag = Math.max(-p, Math.min(N - 1 - p, drag)); cur = -1; req();
+    const p = progress() * (N - 1); drag = Math.max(-p, Math.min(N - 1 - p, drag)); req();
   });
   req();
 })();

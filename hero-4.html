@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Wix+Madefor+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
+    /* композиция 3D-блока: по умолчанию 30/70, ?k3d=center — кухня по центру, заголовок сверху */
+    if (new URLSearchParams(location.search).get('k3d') === 'center') document.documentElement.dataset.k3dLayout = "center";
   </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
@@ -25,7 +27,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=6">
+  <link rel="stylesheet" href="css/v3.css?v=7">
 </head>
 <body data-hero="4">
 
@@ -461,6 +463,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=4"></script>
+<script src="js/v3.js?v=5"></script>
 </body>
 </html>

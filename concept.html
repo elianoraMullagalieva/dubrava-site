@@ -10,6 +10,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Wix+Madefor+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
+    /* композиция 3D-блока: по умолчанию 30/70, ?k3d=center — кухня по центру, заголовок сверху */
+    if (new URLSearchParams(location.search).get('k3d') === 'center') document.documentElement.dataset.k3dLayout = "center";
   </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
@@ -25,7 +27,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=6">
+  <link rel="stylesheet" href="css/v3.css?v=7">
 </head>
 <body data-hero="2">
 
@@ -205,17 +207,38 @@
 </section>
 
 <!-- ===================== 3D · КУХНЯ ПОВОРАЧИВАЕТСЯ ПРИ ПРОКРУТКЕ ===================== -->
-<section class="k3d" id="proekt-3d" data-k3d data-frames="60" data-src="img/3d/f" aria-label="3D-проект кухни">
+<section class="k3d" id="proekt-3d" data-k3d data-frames="60" data-src="img/3d/f" data-hot="img/3d/" aria-label="3D-проект кухни">
   <div class="k3d__pin">
     <div class="k3d__text">
-      <div class="sec-label"><span class="cnt-s">(03)&nbsp;&nbsp;3D-проект</span></div>
-      <h2 class="k3d__title">Покажем вашу кухню в&nbsp;3D до&nbsp;оплаты</h2>
-      <p class="k3d__p">Остров с&nbsp;каменными торцами, рифлёные фасады, латунная фурнитура — дизайнер соберёт проект по&nbsp;вашим размерам за&nbsp;1&nbsp;день.</p>
+      <div class="sec-label k3d__label"><span class="cnt-s">(03)&nbsp;&nbsp;продумаем всё —<br>от&nbsp;торцов и&nbsp;фасадов до&nbsp;фурнитуры</span></div>
+      <h2 class="k3d__title">Покажем вашу<br class="k3d__br"> кухню в&nbsp;3D<br> до&nbsp;оплаты</h2>
+      <p class="k3d__p">Дизайнер соберёт проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</p>
+      <ol class="k3__idx k3d__list" aria-label="Что открыть на кухне">
+        <li><button type="button" data-open="cutlery"><span class="cnt-xs">01</span>Приборы</button></li>
+        <li><button type="button" data-open="pans"><span class="cnt-xs">02</span>Сковородки</button></li>
+        <li><button type="button" data-open="dishes"><span class="cnt-xs">03</span>Посуда</button></li>
+        <li><button type="button" data-open="oven"><span class="cnt-xs">04</span>Духовка</button></li>
+        <li><button type="button" data-open="micro"><span class="cnt-xs">05</span>Микроволновка</button></li>
+      </ol>
       <div class="k3d__act"><a class="btn4 btn4--w" href="#calc">Получить 3D-проект <span>→</span></a></div>
     </div>
     <div class="k3d__stage">
-      <canvas class="k3d__cv" width="1440" height="900" aria-label="Кухня «Беж и бордо» в 3D: поворачивается при прокрутке, можно тянуть мышью"></canvas>
-      <div class="k3d__hint cnt-xs"><span class="k3d__bar"><i></i></span><span>прокрутите — кухня повернётся</span></div>
+      <div class="k3d__view">
+        <canvas class="k3d__cv" width="1440" height="900" aria-label="Кухня «Беж и бордо» в 3D: поворачивается при прокрутке, можно тянуть мышью"></canvas>
+        <div class="k3d__marks">
+          <button type="button" class="mark k3d__m" data-open="cutlery" style="--d:0s" aria-label="Открыть ящик с приборами"><span class="k3d__tag">Приборы</span></button>
+          <button type="button" class="mark k3d__m" data-open="pans" style="--d:.35s" aria-label="Открыть ящик со сковородками"><span class="k3d__tag">Сковородки</span></button>
+          <button type="button" class="mark k3d__m" data-open="dishes" style="--d:.7s" aria-label="Открыть ящик с посудой"><span class="k3d__tag">Посуда</span></button>
+          <button type="button" class="mark k3d__m" data-open="oven" style="--d:1.05s" aria-label="Открыть духовку"><span class="k3d__tag">Духовка</span></button>
+          <button type="button" class="mark k3d__m" data-open="micro" style="--d:1.4s" aria-label="Открыть микроволновку"><span class="k3d__tag">Микроволновка</span></button>
+        </div>
+      </div>
+      <div class="k3d__card" data-k3d-card hidden>
+        <div class="k3d__card-top"><span class="cnt-xs" data-card-n>01</span><button type="button" class="k3d__x" data-k3d-close aria-label="Закрыть и вернуться к кухне"></button></div>
+        <p class="k3d__card-h" data-card-h></p>
+        <p class="k3d__card-p" data-card-p></p>
+      </div>
+      <div class="k3d__hint cnt-xs"><span class="k3d__bar"><i></i></span><span data-k3d-hint>крутите или нажмите на&nbsp;плюсик</span></div>
     </div>
   </div>
 </section>
@@ -488,6 +511,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=4"></script>
+<script src="js/v3.js?v=5"></script>
 </body>
 </html>
