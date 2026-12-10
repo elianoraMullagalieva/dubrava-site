@@ -532,3 +532,62 @@ html[data-type="wix"] .offer__h { font-family: var(--wix); }
 }
 @media (max-width: 1023px) { .pass4__fact { padding-inline: 8px; } .pass4__fact:first-child { padding-left: 0; } }
 @media (max-width: 1023px) { .pass4__fact p br { display: inline; } }
+
+/* 3D-блок · 10.12 вечер: заголовок лесенкой, кухня ниже заголовка, пилюли и карточка как в блоке выгод */
+.k3d__l1, .k3d__l2 { display: block; }
+.k3d .k3d__title br { display: none; }
+:root:not([data-k3d-layout]) .k3d__hint { display: none; }
+.k3d__list .k3d__pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px 9px 12px; border: 1px solid var(--line-ink); border-radius: 100px; font-size: 13px; color: var(--ink); background: transparent; white-space: nowrap; transition: background .3s, color .3s, border-color .3s; }
+.k3d__list .k3d__pill::after { content: none !important; }
+.k3d__list .k3d__pill i { width: 5px; height: 5px; background: currentColor; flex: none; }
+.k3d__list .k3d__pill:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.k3d__list .k3d__pill[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 400; }
+.k3d__card { width: min(280px, calc(100% - 24px)); padding: 20px 20px 22px; gap: 12px; justify-items: start; }
+.k3d__card-top { width: 100%; }
+.k3d__card-h { font-weight: 600; }
+.k3d__x { border-radius: var(--radius); border: 1px solid var(--line-ink); width: 30px; height: 30px; margin: -4px -4px 0 0; }
+@media (min-width: 1024px) {
+  :root:not([data-k3d-layout]) .k3d__l2 { padding-left: calc(150 * var(--u)); }
+  /* кухня начинается под заголовком, с воздухом */
+  :root:not([data-k3d-layout]) .k3d__stage { grid-row: 3 / 4; margin-top: calc(24 * var(--u)); place-items: center; }
+  :root:not([data-k3d-layout]) .k3d__view { width: min(100%, calc((100svh - 300px) * 1.6)); transform-origin: 50% 50%; }
+  :root:not([data-k3d-layout]) .k3d__list { gap: calc(8 * var(--u)); }
+  :root:not([data-k3d-layout]) .k3d__list .k3d__pill { padding: calc(10 * var(--u)) calc(16 * var(--u)) calc(10 * var(--u)) calc(14 * var(--u)); font-size: calc(13 * var(--u)); gap: calc(8 * var(--u)); }
+  .k3d__card { width: calc(270 * var(--u)); padding: calc(20 * var(--u)) calc(20 * var(--u)) calc(22 * var(--u)); gap: calc(12 * var(--u)); }
+  .k3d__card-h { font-size: calc(20 * var(--u)); }
+  .k3d__card-p, .k3d__card .a4-link { font-size: calc(13 * var(--u)); }
+  .k3d__x { width: calc(30 * var(--u)); height: calc(30 * var(--u)); }
+}
+
+/* 10.12 вечер · её правки: плюсики первого экрана убраны, текст плашки «21 день» и пилюль крупнее */
+.hero-b4__m1, .hero-b4__m2, .hero-b4__m3 { display: none !important; }
+.pill4 { font-size: 12px; }
+@media (min-width: 1024px) { .vplq__txt { font-size: calc(12.4 * var(--hu)); max-width: 15em; } }
+
+/* 3D-блок: плашка дизайнера с аватаром рядом с заголовком */
+.k3d__p { display: grid; gap: 14px; justify-items: start; }
+.k3d__p p { margin: 0; }
+.k3d__who { display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); text-align: left; }
+.k3d__ava { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; background: var(--ink); color: #fff; font-family: var(--mont); font-size: 15px; letter-spacing: .08em; }
+.k3d__who-t { display: grid; gap: 3px; font-size: 13px; line-height: 1.35; color: var(--ink); }
+.k3d__who-t .cnt-xs { font-size: 11px; }
+@media (min-width: 1024px) {
+  :root:not([data-k3d-layout]) .k3d__l2 { padding-left: calc(170 * var(--u)); }
+  :root:not([data-k3d-layout]) .k3d__title { margin-top: 0; }
+  :root:not([data-k3d-layout]) .k3d__p { justify-items: end; max-width: none; gap: calc(14 * var(--u)); margin-bottom: calc(6 * var(--u)); }
+  .k3d__who { gap: calc(12 * var(--u)); padding: calc(10 * var(--u)) calc(18 * var(--u)) calc(10 * var(--u)) calc(10 * var(--u)); }
+  .k3d__ava { width: calc(42 * var(--u)); height: calc(42 * var(--u)); font-size: calc(15 * var(--u)); }
+  .k3d__who-t { font-size: calc(13 * var(--u)); gap: calc(3 * var(--u)); }
+  .k3d__who-t .cnt-xs { font-size: calc(11 * var(--u)); }
+}
+:root .k3d .k3d__list button.k3d__pill { border: 1px solid var(--line-ink); }
+:root .k3d .k3d__list button.k3d__pill[aria-pressed="true"] { border-color: var(--ink); }
+/* подлёт к ящикам: края кадра растворяются в фон, без жёсткого обреза */
+@media (min-width: 1024px) {
+  :root:not([data-k3d-layout]) .k3d__cv { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent); mask-composite: intersect; }
+}
+
+/* «Цена из договора» · 10.12 вечер: кнопка белая на фото */
+.k3__btn { background: #fff; color: var(--ink); }
+.k3__btn:hover { background: #f1eee8; }
+.hdr .logo, .hdr__nav a, .hdr__rating, .hdr__call, .hdr__msgs > *, .menu-btn { transition: color .35s var(--ease); }

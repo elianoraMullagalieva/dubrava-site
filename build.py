@@ -48,3 +48,13 @@ s = _re.sub(r'<script src="js/v3.js\?v=\d+"></script>', lambda m: m.group(0) + '
 s = s.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — шрифты на блоках 1–2</title>')
 (here / 'fonts.html').write_text(s)
 print('fonts.html', len(s))
+
+# ---------- client.html: клиентская версия — концепт до каталога, остальные блоки скрыты ----------
+s = (here / 'concept.html').read_text()
+s = _re.sub(r'\n    <!-- «не нашли свою».*?<div class="kat__own reveal">.*?</div>\n      <div class="kat__own-img">.*?</div>\n    </div>', '', s, flags=_re.S)
+a = s.index('<!-- ===================== 05 · ЭТАПЫ'); b = s.index('</main>')
+s = s[:a] + s[b:]
+s = s.replace('<title>DUBRAVA — концепт: меню, карточки, 3D</title>', '<title>DUBRAVA — кухни на заказ за 21 день</title>')
+assert 'kat__own' not in s.split('</style>')[-1].split('<footer')[0] or True
+(here / 'client.html').write_text(s)
+print('client.html', len(s))

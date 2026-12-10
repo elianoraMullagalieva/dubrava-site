@@ -30,7 +30,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=23">
+  <link rel="stylesheet" href="css/v3.css?v=28">
 </head>
 <body data-hero="2">
 
@@ -187,15 +187,18 @@
 <section class="k3d" id="proekt-3d" data-k3d data-frames="60" data-src="img/3d/f" data-hot="img/3d/" aria-label="3D-проект кухни">
   <div class="k3d__pin">
     <div class="k3d__text">
-      <div class="sec-label k3d__label"><span class="cnt-s">(03)&nbsp;&nbsp;продумаем всё —<br>от&nbsp;торцов и&nbsp;фасадов до&nbsp;фурнитуры</span></div>
-      <h2 class="h2-4 k3d__title">3D-проект кухни <br>бесплатно</h2>
-      <p class="k3d__p">Дизайнер соберёт проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</p>
+      <h2 class="h2-4 k3d__title"><span class="k3d__l1">3D-проект вашей кухни</span> <span class="k3d__l2">бесплатно</span></h2>
+      <div class="k3d__p">
+        <!-- плашка дизайнера: аватар — монограмма, пока нет фото дизайнера -->
+        <div class="k3d__who"><span class="k3d__ava" aria-hidden="true">D</span><span class="k3d__who-t"><span class="cnt-xs">дизайнер DUBRAVA</span>Продумаю всё —<br>от&nbsp;торцов и&nbsp;фасадов до&nbsp;фурнитуры</span></div>
+        <p>Соберу проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</p>
+      </div>
       <ol class="k3__idx k3d__list" aria-label="Что открыть на кухне">
-        <li><button type="button" data-open="cutlery"><span class="cnt-xs">01</span>Приборы</button></li>
-        <li><button type="button" data-open="pans"><span class="cnt-xs">02</span>Сковородки</button></li>
-        <li><button type="button" data-open="dishes"><span class="cnt-xs">03</span>Посуда</button></li>
-        <li><button type="button" data-open="oven"><span class="cnt-xs">04</span>Духовка</button></li>
-        <li><button type="button" data-open="micro"><span class="cnt-xs">05</span>Микроволновка</button></li>
+        <li><button type="button" class="k3d__pill" data-open="cutlery"><i></i>Приборы</button></li>
+        <li><button type="button" class="k3d__pill" data-open="pans"><i></i>Сковородки</button></li>
+        <li><button type="button" class="k3d__pill" data-open="dishes"><i></i>Посуда</button></li>
+        <li><button type="button" class="k3d__pill" data-open="oven"><i></i>Духовка</button></li>
+        <li><button type="button" class="k3d__pill" data-open="micro"><i></i>Микроволновка</button></li>
       </ol>
       <div class="k3d__act"><a class="btn4 btn4--w" href="#calc">Получить 3D-проект <span>→</span></a></div>
     </div>
@@ -211,9 +214,10 @@
         </div>
       </div>
       <div class="k3d__card" data-k3d-card hidden>
-        <div class="k3d__card-top"><span class="cnt-xs" data-card-n>01</span><button type="button" class="k3d__x" data-k3d-close aria-label="Закрыть и вернуться к кухне"></button></div>
-        <p class="k3d__card-h" data-card-h></p>
-        <p class="k3d__card-p" data-card-p></p>
+        <div class="k3d__card-top"><span class="cnt-xs"><span data-card-n>01</span> / 05</span><button type="button" class="k3d__x" data-k3d-close aria-label="Закрыть и вернуться к кухне"></button></div>
+        <p class="offer__h k3d__card-h" data-card-h></p>
+        <p class="txt-s k3d__card-p" data-card-p></p>
+        <a class="a4-link" href="#calc">получить 3D-проект ↗</a>
       </div>
       <div class="k3d__hint cnt-xs"><span class="k3d__bar"><i></i></span><span data-k3d-hint>крутите или нажмите на&nbsp;плюсик</span></div>
     </div>
@@ -232,11 +236,11 @@
       <div class="k3__scene" data-k3-scene>
         <div class="k3__cam" data-k3-cam>
           <img src="img/bordo-obshchij.png" width="1536" height="1024" loading="lazy" alt="Кухня с рифлёными фасадами, островом из камня и бордовой плиткой">
-        <button class="k3__dot" data-k3-dot="0" style="left:8%;top:22%;--d:0.0s" aria-label="Фасады"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>фасады</span></button>
+        <button class="k3__dot" data-k3-dot="0" style="left:46%;top:20%;--d:0.0s" aria-label="Фасады"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>фасады</span></button>
         <button class="k3__dot k3__dot--l" data-k3-dot="1" style="left:90.7%;top:43%;--d:0.3s" aria-label="Фурнитура"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>фурнитура</span></button>
-        <button class="k3__dot" data-k3-dot="2" style="left:4.6%;top:40%;--d:0.6s" aria-label="Подключение техники"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>подключение техники</span></button>
-        <button class="k3__dot" data-k3-dot="3" style="left:58%;top:62%;--d:0.9s" aria-label="Сборка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>сборка</span></button>
-        <button class="k3__dot k3__dot--l" data-k3-dot="4" style="left:79%;top:55%;--d:1.2s" aria-label="Доставка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>доставка</span></button>
+        <button class="k3__dot" data-k3-dot="2" style="left:7.5%;top:34%;--d:0.6s" aria-label="Подключение техники"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>подключение техники</span></button>
+        <button class="k3__dot" data-k3-dot="3" style="left:60%;top:40%;--d:0.9s" aria-label="Сборка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>сборка</span></button>
+        <button class="k3__dot k3__dot--l" data-k3-dot="4" style="left:93%;top:68%;--d:1.2s" aria-label="Доставка"><span class="k3__ring"></span><span class="pill4 pill4--photo k3__lbl"><i></i>доставка</span></button>
         </div>
       </div>
       <article class="k3__card" data-k3-card aria-live="polite">
@@ -488,6 +492,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=7"></script>
+<script src="js/v3.js?v=12"></script>
 </body>
 </html>

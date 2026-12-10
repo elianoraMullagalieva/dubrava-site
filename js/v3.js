@@ -1,5 +1,5 @@
 /* DUBRAVA v3 — блок 03 «кухня с точками»: камера подлетает к элементу,
-   карточка рассказывает, что уже в смете. Мышь слегка поворачивает сцену (2.5D). */
+   карточка рассказывает, что уже в смете. Фото статичное. */
 (() => {
   const root = document.querySelector('[data-k3]');
   if (!root) return;
@@ -52,22 +52,7 @@
   root.querySelector('[data-k3-next]').addEventListener('click', () => open(cur + 1));
   addEventListener('keydown', e => { if (e.key === 'Escape' && cur > -1) close(); });
 
-  /* 2.5D: лёгкий поворот сцены за курсором */
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (fine && !still) {
-    let raf = 0;
-    scene.addEventListener('pointermove', e => {
-      const r = scene.getBoundingClientRect();
-      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        scene.style.setProperty('--rx', (-y * 3).toFixed(2) + 'deg');
-        scene.style.setProperty('--ry', (x * 4).toFixed(2) + 'deg');
-      });
-    });
-    scene.addEventListener('pointerleave', () => { scene.style.setProperty('--rx', '0deg'); scene.style.setProperty('--ry', '0deg'); });
-  }
+  /* фото статичное: поворот за курсором убран по её просьбе 10.12 */
 })();
 
 /* Меню-капсула: цвет текста по тому, что под шапкой (фото → белый, бумага → тёмный) */
@@ -92,15 +77,19 @@
     for (const fx of [0, .5, 1]) for (const fy of [.2, .5, .8]) { n++; if (toneAt(x0 + (x1 - x0) * fx, r.top + r.height * fy) === 'dark') dark++; }
     return dark / n;
   }
+  /* цвет считается для каждого пункта шапки отдельно: на краю фото одни слова белые, другие тёмные — ничего не пропадает */
+  const parts = [...cap.querySelectorAll('.logo, .hdr__nav a, .hdr__rating, .hdr__call, .hdr__msgs > *, .menu-btn')];
+  function tone(el) {
+    const r = el.getBoundingClientRect();
+    if (!r.width) return null;
+    let dark = 0, n = 0;
+    for (const fx of [.1, .5, .9]) for (const fy of [.25, .75]) { n++; if (toneAt(r.left + r.width * fx, r.top + r.height * fy) === 'dark') dark++; }
+    return dark / n;
+  }
   function update() {
     raf = 0;
-    const r = cap.getBoundingClientRect();
-    const l = zone(r.left + 16, r.left + 200, r), rr = zone(r.right - 330, r.right - 70, r);
     const ink = getComputedStyle(document.body).getPropertyValue('--ink').trim() || '#1d1a16';
-    document.body.style.setProperty('--hl', l > .85 ? '#fff' : ink);
-    document.body.style.setProperty('--hr', rr > .85 ? '#fff' : ink);
-    const mixed = (l > .15 && l <= .85) || (rr > .15 && rr <= .85);
-    cap.style.setProperty('--glass-a', mixed ? '.62' : (l > .85 && rr > .85) ? '.12' : '.42');
+    parts.forEach(el => { const t = tone(el); if (t !== null) el.style.color = t > .5 ? '#fff' : ink; });
   }
   const req = () => { if (!raf) raf = requestAnimationFrame(update); };
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); addEventListener('load', req);
@@ -154,6 +143,9 @@
     const r = sec.getBoundingClientRect(), total = r.height - innerHeight;
     return Math.max(0, Math.min(1, -r.top / total));
   }
+  // ракурс от прокрутки: начинаем анфас, уходим влево, через анфас вправо и обратно к анфасу
+  const C = (N - 1) / 2;
+  const orbitAt = p => C - C * Math.sin(p * Math.PI * 2);
   let raf = 0;
   function update() {
     raf = 0;
@@ -161,7 +153,7 @@
     sec.style.setProperty('--k3d-p', p.toFixed(3));
     if (mode === 'orbit') {
       sec.style.setProperty('--k3d-s', (1.08 - .08 * Math.min(1, p * 1.6)).toFixed(3));   // камера отъезжает в начале
-      fpos = Math.max(0, Math.min(N - 1, p * (N - 1) + drag));
+      fpos = Math.max(0, Math.min(N - 1, orbitAt(p) + drag));
       drawOrbit(fpos);
     } else if (mode === 'open' && Math.abs(p - pOpen) > .03) close(true);                 // ушли прокруткой — закрываем
   }
@@ -215,7 +207,7 @@
     const k = openKey, b = meta.hot[k].base;
     mode = 'busy'; card.hidden = true; sec.classList.remove('is-open'); sec.classList.add('is-busy'); setPressed(null);
     await play(hot[k], k, meta.n - 1, 0, fast ? 90 : 48);
-    drag = b - progress() * (N - 1);           // остаёмся на том же ракурсе, дальше крутится от него
+    drag = b - orbitAt(progress());           // остаёмся на том же ракурсе, дальше крутится от него
     openKey = null; mode = 'orbit'; sec.classList.remove('is-busy'); shown = null; req();
   }
   sec.querySelectorAll('[data-open]').forEach(el => {
@@ -229,7 +221,7 @@
   cv.addEventListener('pointermove', e => {
     if (mode !== 'orbit' || !cv.hasPointerCapture(e.pointerId)) return;
     drag = startDrag + (e.clientX - startX) / cv.clientWidth * N * 1.2;
-    const p = progress() * (N - 1); drag = Math.max(-p, Math.min(N - 1 - p, drag)); req();
+    const p = orbitAt(progress()); drag = Math.max(-p, Math.min(N - 1 - p, drag)); req();
   });
   req();
 })();
