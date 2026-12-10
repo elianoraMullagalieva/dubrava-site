@@ -307,8 +307,7 @@ html[data-type="wix"] .offer__h { font-family: var(--wix); }
 /* мобайл: текст разбирается на части, кухня между заголовком и списком */
 .k3d__text { display: contents; }
 .k3d__label { order: 1; }
-.k3d__title { order: 2; font-family: var(--mont); font-weight: 500; font-size: var(--h2); line-height: 1.12; letter-spacing: -.01em; }
-html[data-type="wix"] .k3d__title { font-family: var(--wix); }
+.k3d__title { order: 2; }
 .k3d__br { display: none; }
 .k3d__p { order: 3; font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 30ch; }
 .k3d__stage { order: 4; position: relative; z-index: 1; min-width: 0; }
@@ -389,3 +388,147 @@ html[data-type="wix"] .k3d__title { font-family: var(--wix); }
   html[data-k3d-layout="center"] .k3d__hint span:last-child { display: none; }
   html[data-k3d-layout="center"] .k3d__card { left: 0; bottom: calc(20 * var(--u)); }
 }
+
+/* ==========================================================
+   10.12 · шапка v2: одна строка на одной оси, меню ровно по центру,
+   справа круглые кнопки концентрично скруглению капсулы; стекло 2%
+   (прежняя — ?hdr=v1)
+   ========================================================== */
+:root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr {
+  --h: 56px; --in: 8px;                       /* высота капсулы и отступ кнопок от края: радиусы 28 и 20 концентричны */
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px;
+  height: var(--h); padding: 0 var(--in) 0 22px; border-radius: calc(var(--h) / 2);
+  background: rgba(255, 255, 255, .02); -webkit-backdrop-filter: blur(18px) saturate(1.15); backdrop-filter: blur(18px) saturate(1.15);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+:root:not([data-hdr="v1"]) .site-header .logo { display: flex; align-items: center; gap: 0; line-height: 1; white-space: nowrap; }
+:root:not([data-hdr="v1"]) .site-header .logo__word { font-size: 17px; letter-spacing: .32em; margin-right: -.32em; line-height: 1; }
+:root:not([data-hdr="v1"]) .site-header .logo__desc { display: none; }
+:root:not([data-hdr="v1"]) .hdr__nav { color: var(--hc, var(--hl)); margin: 0; }
+:root:not([data-hdr="v1"]) .hdr__nav a { font-size: 14px; line-height: 1; padding: 8px 0; }
+:root:not([data-hdr="v1"]) .hdr__right { margin: 0; gap: 0; justify-self: end; }
+/* группы справа разделены тонкой чертой одной высоты */
+:root:not([data-hdr="v1"]) .hdr__rating, :root:not([data-hdr="v1"]) .hdr__call { display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; height: 20px; line-height: 1; }
+:root:not([data-hdr="v1"]) .hdr__call { border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); position: relative; }
+:root:not([data-hdr="v1"]) .hdr__num { font-size: 14px; font-weight: 500; }
+:root:not([data-hdr="v1"]) .hdr__rating svg { height: 13px; }
+:root:not([data-hdr="v1"]) .hdr__phone { font-size: 14px; line-height: 1; }
+/* статус — квадратик перед номером; текст всплывает подсказкой при наведении */
+:root:not([data-hdr="v1"]) .site-header .status { order: -1; margin: 0; gap: 0; font-size: 0; opacity: 1; }
+:root:not([data-hdr="v1"]) .site-header .status .sq { width: 6px; height: 6px; }
+:root:not([data-hdr="v1"]) .site-header .status span { position: absolute; left: 18px; top: calc(100% + 18px); padding: 7px 12px; border-radius: var(--radius); background: var(--card); color: var(--ink); box-shadow: var(--shadow); font-size: 12px; white-space: nowrap; opacity: 0; transform: translateY(-4px); transition: opacity .3s var(--ease), transform .3s var(--ease); pointer-events: none; }
+:root:not([data-hdr="v1"]) .hdr__call:hover .status span { opacity: 1; transform: none; }
+:root:not([data-hdr="v1"]) .hdr__msgs { gap: 4px; padding-left: 10px; }
+:root:not([data-hdr="v1"]) .site-header .msg-btn, :root:not([data-hdr="v1"]) .site-header .menu-btn { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, currentColor 8%, transparent); }
+:root:not([data-hdr="v1"]) .site-header .msg-btn svg { width: 17px; height: 17px; }
+:root:not([data-hdr="v1"]) .site-header .menu-btn { margin-left: 4px; }
+:root:not([data-hdr="v1"]) .site-header .menu-btn svg { width: 18px; height: 18px; }
+@media (min-width: 900px) {
+  :root:not([data-hdr="v1"]) .hdr__msgs { display: flex; border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-left: 14px; }
+}
+@media (min-width: 1240px) {
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+}
+@media (min-width: 1024px) {
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr {
+    --h: calc(60 * var(--u)); --in: calc(10 * var(--u)); padding: 0 var(--in) 0 calc(28 * var(--u)); gap: calc(24 * var(--u));
+  }
+  :root:not([data-hdr="v1"]) .site-header .logo__word { font-size: calc(18 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__nav { gap: calc(34 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__nav a, :root:not([data-hdr="v1"]) .hdr__num, :root:not([data-hdr="v1"]) .hdr__phone { font-size: calc(14 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__rating svg { height: calc(13 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__rating, :root:not([data-hdr="v1"]) .hdr__call { padding: 0 calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .msg-btn, :root:not([data-hdr="v1"]) .site-header .menu-btn { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .msg-btn svg { width: calc(17 * var(--u)); height: calc(17 * var(--u)); }
+}
+@media (min-width: 1240px) {
+  :root:not([data-hdr="v1"]) .site-header .logo__desc { display: block; max-height: none; font-size: calc(12 * var(--u)); line-height: 1; opacity: .7; margin-left: calc(18 * var(--u)); padding-left: calc(18 * var(--u)); border-left: 1px solid color-mix(in srgb, currentColor 30%, transparent); height: calc(20 * var(--u)); display: flex; align-items: center; }
+}
+@media (min-width: 1240px) {
+  /* меню — точно по центру капсулы, независимо от разных отступов слева и справа */
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { position: relative; grid-template-columns: minmax(0, 1fr) auto; }
+  :root:not([data-hdr="v1"]) .hdr__nav { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+}
+@media (min-width: 1024px) {
+  /* края капсулы на сетке страницы: логотип по левому краю заголовка, кнопка меню по правому краю плашки */
+  :root:not([data-hdr="v1"]) .site-header, :root:not([data-hdr="v1"]) .site-header.is-scrolled { padding: calc(14 * var(--u)) calc(62 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { max-width: calc(1316 * var(--u)); }
+}
+@media (min-width: 1024px) {
+  :root:not([data-hdr="v1"]) .site-header, :root:not([data-hdr="v1"]) .site-header.is-scrolled { padding: calc(14 * var(--u)) 0; }
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { margin: 0 0 0 calc(64 * var(--u)); width: calc(1315 * var(--u)); max-width: none; }
+  :root:not([data-hdr="v1"]) .hdr__rating { padding-left: 0; }
+  :root:not([data-hdr="v1"]) .hdr__nav { gap: calc(30 * var(--u)); }
+}
+
+/* шапка v2 · её правки 10.12: компактнее, без статуса, иконки крупнее, больше воздуха у краёв */
+:root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { --h: 52px; --in: 6px; padding-left: 24px; }
+:root:not([data-hdr="v1"]) .site-header .status { display: none !important; }
+:root:not([data-hdr="v1"]) .hdr__call { gap: 0; }
+:root:not([data-hdr="v1"]) .site-header .msg-btn svg { width: 20px; height: 20px; }
+:root:not([data-hdr="v1"]) .site-header .menu-btn svg { width: 20px; height: 20px; }
+:root:not([data-hdr="v1"]) .hdr__rating svg { height: 15px; }
+@media (min-width: 1024px) {
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { --h: calc(52 * var(--u)); --in: calc(6 * var(--u)); padding-left: calc(30 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header, :root:not([data-hdr="v1"]) .site-header.is-scrolled { padding-block: calc(12 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .logo__word { font-size: calc(17 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .logo__desc { font-size: calc(12 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__rating svg { height: calc(16 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .msg-btn, :root:not([data-hdr="v1"]) .site-header .menu-btn { width: calc(40 * var(--u)); height: calc(40 * var(--u)); }
+  :root:not([data-hdr="v1"]) .site-header .msg-btn svg, :root:not([data-hdr="v1"]) .site-header .menu-btn svg { width: calc(20 * var(--u)); height: calc(20 * var(--u)); }
+  :root:not([data-hdr="v1"]) .hdr__msgs { gap: calc(6 * var(--u)); padding-left: calc(16 * var(--u)); }
+}
+@media (min-width: 1024px) {
+  :root:not([data-hdr="v1"]) .hdr, :root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr { width: calc(1311 * var(--u)); padding-left: calc(28 * var(--u)); }
+}
+
+/* 3D-блок · по умолчанию: заголовок капсом как в остальных блоках, кухня на весь блок за текстом */
+@media (min-width: 1024px) {
+  :root:not([data-k3d-layout]) .k3d__pin {
+    grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-areas: "label p" "title p" "stage stage" "act list";
+    align-content: stretch; align-items: start; column-gap: calc(40 * var(--u)); row-gap: 0;
+    padding: calc(100 * var(--u)) calc(62 * var(--u)) calc(34 * var(--u)) calc(92 * var(--u));
+  }
+  :root:not([data-k3d-layout]) .k3d__text { display: contents; }
+  :root:not([data-k3d-layout]) .k3d__label { grid-area: label; position: relative; z-index: 2; }
+  :root:not([data-k3d-layout]) .k3d__title { grid-area: title; margin-top: calc(11 * var(--u)); position: relative; z-index: 2; }
+  :root:not([data-k3d-layout]) .k3d__br { display: none; }
+  :root:not([data-k3d-layout]) .k3d__p { grid-area: p; align-self: end; justify-self: end; text-align: right; margin: 0 0 calc(8 * var(--u)); max-width: calc(260 * var(--u)); position: relative; z-index: 2; }
+  /* кухня занимает всё от заголовка до низа и чуть заходит под заголовок: верх кадра прозрачный */
+  :root:not([data-k3d-layout]) .k3d__stage { grid-row: 2 / 5; grid-column: 1 / -1; align-self: stretch; margin: 0 calc(-30 * var(--u)) 0 calc(-60 * var(--u)); place-items: end center; z-index: 1; }
+  :root:not([data-k3d-layout]) .k3d__view { width: min(100%, calc((100svh - 275px) * 1.6)); transform-origin: 50% 80%; }
+  :root:not([data-k3d-layout]) .k3d__list { grid-area: list; display: flex; gap: calc(26 * var(--u)); width: auto; margin: 0; align-self: end; position: relative; z-index: 2; }
+  :root:not([data-k3d-layout]) .k3d__list button { grid-template-columns: auto auto auto; gap: calc(8 * var(--u)); border: 0; padding: calc(10 * var(--u)) 0; }
+  :root:not([data-k3d-layout]) .k3d__act { grid-area: act; margin: 0; align-self: end; position: relative; z-index: 2; }
+  :root:not([data-k3d-layout]) .k3d__hint { right: calc(30 * var(--u)); bottom: auto; top: calc(14 * var(--u)); }
+  :root:not([data-k3d-layout]) .k3d__card { left: calc(60 * var(--u)); bottom: calc(90 * var(--u)); }
+}
+
+/* 03 · «Цена из договора» · 10.12: заголовок и фото вмещаются в один экран под компактной шапкой */
+@media (min-width: 1024px) {
+  .k3 { padding: calc(88 * var(--u)) 0 calc(48 * var(--u)); }
+  .k3__head { margin-bottom: calc(24 * var(--u)); }
+  .k3__scene { height: max(520px, calc(100svh - 88 * var(--u) - 24 * var(--u) - 150px)); }
+}
+
+/* «Готовые кухни — под ваш размер» · 10.12: заголовок ближе к фото, первая карточка целиком в экране */
+@media (min-width: 1024px) {
+  .kat { padding-top: calc(88 * var(--u)); }
+  .kat__head { margin-bottom: calc(24 * var(--u)); }
+}
+@media (max-width: 899px) {
+  :root:not([data-hdr="v1"]) .hdr__call { display: none; }
+  :root:not([data-hdr="v1"]) .hdr__rating { padding: 0 12px 0 0; }
+}
+/* мобайл: первый экран не шире экрана (из-за этого раздвигалась вся страница и шапка) */
+@media (max-width: 1023px) {
+  .hero-b4__box { grid-template-columns: minmax(0, 1fr); }
+  .pass4__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1023px) {
+  .pass4__fact, .pass4__fact > div { min-width: 0; }
+  .pass4__fact p { font-size: 12px; }
+}
+@media (max-width: 1023px) { .pass4__fact { padding-inline: 8px; } .pass4__fact:first-child { padding-left: 0; } }
+@media (max-width: 1023px) { .pass4__fact p br { display: inline; } }

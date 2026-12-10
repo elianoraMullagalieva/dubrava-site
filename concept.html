@@ -11,7 +11,10 @@
   <script>
     if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
     /* композиция 3D-блока: по умолчанию 30/70, ?k3d=center — кухня по центру, заголовок сверху */
-    if (new URLSearchParams(location.search).get('k3d') === 'center') document.documentElement.dataset.k3dLayout = "center";
+    /* шапка: ?hdr=v1 — прежняя капсула (две строки) */
+    if (new URLSearchParams(location.search).get('hdr') === 'v1') document.documentElement.dataset.hdr = 'v1';
+    /* 3D-блок: по умолчанию кухня на весь блок; ?k3d=center — заголовок по центру; ?k3d=side — 30/70 */
+    var k3 = new URLSearchParams(location.search).get('k3d'); if (k3 === 'center' || k3 === 'side') document.documentElement.dataset.k3dLayout = k3;
   </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
@@ -27,7 +30,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=7">
+  <link rel="stylesheet" href="css/v3.css?v=23">
 </head>
 <body data-hero="2">
 
@@ -145,7 +148,7 @@
         </div>
         <div class="offer">
           <div class="offer__photo"><img src="img/a4/offer1.png" width="1536" height="1024" loading="lazy" alt=""></div>
-          <span class="cnt-xs">01 / 03</span>
+          <span class="cnt-xs">01 / 02</span>
           <span class="num4">0 ₽</span>
           <p class="txt-s">наценка дилера и шоурума<br>не закладывается в цену</p>
           <a class="a4-link" href="#calc">рассчитать кухню ↗</a>
@@ -166,43 +169,17 @@
         </div>
         <div class="offer">
           <div class="offer__photo"><img src="img/a4/offer2.png" width="1536" height="1024" loading="lazy" alt=""></div>
-          <span class="cnt-xs">02 / 03</span>
+          <span class="cnt-xs">02 / 02</span>
           <span class="num4">0%</span>
           <p class="txt-s">переплаты нет — оформим<br>за 15 минут прямо в шоуруме</p>
           <a class="a4-link" href="#calc">оформить рассрочку ↗</a>
         </div>
       </article>
 
-      <article class="panel">
-        <div class="panel__text">
-          <span class="cnt">(02)</span>
-          <h2 class="h2-4">3D-проект кухни <br>бесплатно</h2>
-          <div class="panel__bottom">
-            <p class="lead4">За 1 день — до оплаты.<br>Увидите кухню в своём интерьере</p>
-            <p class="txt-s muted4">и поправите её до запуска в цех.</p>
-          </div>
-        </div>
-        <div class="panel__photo">
-          <img src="img/bordo-polubokom.png" width="960" height="1280" loading="lazy" alt="Проект бордовой кухни: остров из камня, рифлёные фасады, ниша-арка">
-          <span class="pill4 pill4--photo"><i></i>ракурс 01 · общий вид</span>
-        </div>
-        <!-- второй ракурс той же кухни: заходит на фото слева, как в презентации дизайнера -->
-        <figure class="panel__view">
-          <img src="img/bordo-noch.png" width="1536" height="1024" loading="lazy" alt="Та же кухня вечером, вид от острова">
-          <figcaption class="cnt-xs">ракурс 02 · вечер</figcaption>
-        </figure>
-        <div class="offer offer--proj">
-          <div class="offer__photo"><img src="img/bordo-utro-shtora.png" width="1536" height="1024" loading="lazy" alt="Та же кухня утром, вид от окна"></div>
-          <span class="cnt-xs">ракурс 03 · утро</span>
-          <p class="offer__h">3D-проект<br>вашей кухни</p>
-          <p class="txt-s">3–5 ракурсов за 1 день —<br>до оплаты</p>
-          <a class="btn4" href="#calc">Получить 3D-проект <span>→</span></a>
-        </div>
-      </article>
 
     </div>
     <!-- прогресс горизонтального скролла -->
-    <div class="a4-box"><div class="prog" aria-hidden="true"><b data-hs-num>01</b><span class="prog__seg"><i></i><i></i><i></i></span><b class="muted4">03</b><span class="prog__hint">листайте&nbsp;&nbsp;→</span></div></div>
+    <div class="a4-box"><div class="prog" aria-hidden="true"><b data-hs-num>01</b><span class="prog__seg"><i></i><i></i></span><b class="muted4">02</b><span class="prog__hint">листайте&nbsp;&nbsp;→</span></div></div>
   </div>
 </section>
 
@@ -211,7 +188,7 @@
   <div class="k3d__pin">
     <div class="k3d__text">
       <div class="sec-label k3d__label"><span class="cnt-s">(03)&nbsp;&nbsp;продумаем всё —<br>от&nbsp;торцов и&nbsp;фасадов до&nbsp;фурнитуры</span></div>
-      <h2 class="k3d__title">Покажем вашу<br class="k3d__br"> кухню в&nbsp;3D<br> до&nbsp;оплаты</h2>
+      <h2 class="h2-4 k3d__title">3D-проект кухни <br>бесплатно</h2>
       <p class="k3d__p">Дизайнер соберёт проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</p>
       <ol class="k3__idx k3d__list" aria-label="Что открыть на кухне">
         <li><button type="button" data-open="cutlery"><span class="cnt-xs">01</span>Приборы</button></li>
@@ -511,6 +488,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=5"></script>
+<script src="js/v3.js?v=7"></script>
 </body>
 </html>

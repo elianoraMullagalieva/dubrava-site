@@ -9,6 +9,10 @@ for keep, name in pages.items():
     # 3D-блок пока только в концепте
     s = re.sub(r'<!--3d-->\n?(.*?)<!--/3d-->\n?', (lambda m: m.group(1)) if keep == 'c' else '', s, flags=re.S)
     if keep == 'c':
+        # в концепте панель «3D-проект» в блоке 2 не нужна — есть отдельный 3D-блок
+        s = re.sub(r'<!--p3d-->.*?<!--/p3d-->\n?', '', s, flags=re.S)
+        s = s.replace('<span class="cnt-xs">01 / 03</span>', '<span class="cnt-xs">01 / 02</span>').replace('<span class="cnt-xs">02 / 03</span>', '<span class="cnt-xs">02 / 02</span>')
+        s = s.replace('<span class="prog__seg"><i></i><i></i><i></i></span><b class="muted4">03</b>', '<span class="prog__seg"><i></i><i></i></span><b class="muted4">02</b>')
         keep = '2'
         s = s.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — концепт: меню, карточки, 3D</title>')
     for v in '1234':

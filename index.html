@@ -11,7 +11,10 @@
   <script>
     if (new URLSearchParams(location.search).get('type') === 'wix') document.documentElement.dataset.type = 'wix';
     /* композиция 3D-блока: по умолчанию 30/70, ?k3d=center — кухня по центру, заголовок сверху */
-    if (new URLSearchParams(location.search).get('k3d') === 'center') document.documentElement.dataset.k3dLayout = "center";
+    /* шапка: ?hdr=v1 — прежняя капсула (две строки) */
+    if (new URLSearchParams(location.search).get('hdr') === 'v1') document.documentElement.dataset.hdr = 'v1';
+    /* 3D-блок: по умолчанию кухня на весь блок; ?k3d=center — заголовок по центру; ?k3d=side — 30/70 */
+    var k3 = new URLSearchParams(location.search).get('k3d'); if (k3 === 'center' || k3 === 'side') document.documentElement.dataset.k3dLayout = k3;
   </script>
   <script>
     /* примерка шрифта на всём сайте: ?font=geologica | onest | golos | raleway | jost */
@@ -27,7 +30,7 @@
   </script>
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
-  <link rel="stylesheet" href="css/v3.css?v=7">
+  <link rel="stylesheet" href="css/v3.css?v=23">
 </head>
 <body data-hero="2">
 
@@ -173,6 +176,7 @@
         </div>
       </article>
 
+<!--p3d-->
       <article class="panel">
         <div class="panel__text">
           <span class="cnt">(02)</span>
@@ -199,6 +203,7 @@
           <a class="btn4" href="#calc">Получить 3D-проект <span>→</span></a>
         </div>
       </article>
+      <!--/p3d-->
 
     </div>
     <!-- прогресс горизонтального скролла -->
@@ -475,6 +480,6 @@
 
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=7"></script>
-<script src="js/v3.js?v=5"></script>
+<script src="js/v3.js?v=7"></script>
 </body>
 </html>
