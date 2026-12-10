@@ -56,5 +56,6 @@ a = s.index('<!-- ===================== 05 · ЭТАПЫ'); b = s.index('</main>
 s = s[:a] + s[b:]
 s = s.replace('<title>DUBRAVA — концепт: меню, карточки, 3D</title>', '<title>DUBRAVA — кухни на заказ за 21 день</title>')
 assert 'kat__own' not in s.split('</style>')[-1].split('<footer')[0] or True
+# шрифт клиентской версии — её выбор 10.12 на fonts.html: заголовки Montserrat, текст Wix Madefor Display (как по умолчанию)
 (here / 'client.html').write_text(s)
 print('client.html', len(s))

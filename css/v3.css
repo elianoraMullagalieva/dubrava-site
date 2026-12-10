@@ -591,3 +591,8 @@ html[data-type="wix"] .offer__h { font-family: var(--wix); }
 .k3__btn { background: #fff; color: var(--ink); }
 .k3__btn:hover { background: #f1eee8; }
 .hdr .logo, .hdr__nav a, .hdr__rating, .hdr__call, .hdr__msgs > *, .menu-btn { transition: color .35s var(--ease); }
+
+/* шапка при скролле · 10.12: лёгкая — DUBRAVA, меню, телефон и быстрые кнопки; подпись и Яндекс Карты прячутся */
+:root:not([data-hdr="v1"]) .site-header.is-scrolled .logo__desc,
+:root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr__rating { display: none !important; }
+:root:not([data-hdr="v1"]) .site-header.is-scrolled .hdr__call { border-left: 0; padding-left: 0; }

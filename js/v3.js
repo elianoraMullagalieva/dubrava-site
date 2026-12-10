@@ -78,7 +78,7 @@
     return dark / n;
   }
   /* цвет считается для каждого пункта шапки отдельно: на краю фото одни слова белые, другие тёмные — ничего не пропадает */
-  const parts = [...cap.querySelectorAll('.logo, .hdr__nav a, .hdr__rating, .hdr__call, .hdr__msgs > *, .menu-btn')];
+  const parts = [...cap.querySelectorAll('.logo__word, .logo__desc, .hdr__nav a, .hdr__rating, .hdr__call, .hdr__msgs > *, .menu-btn')];
   function tone(el) {
     const r = el.getBoundingClientRect();
     if (!r.width) return null;
