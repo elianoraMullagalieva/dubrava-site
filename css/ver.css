@@ -284,3 +284,61 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
   .b2c .b2p__h { font-size: 18px; }
   .b2c__p { text-wrap: balance; }
 }
+
+/* ==========================================================
+   14.12 ночь · единая шкала текста для клиентских версий
+   H1 — первый экран (как есть) · H2 34/28 · H3 26/19 · текст M 17/15 · текст S 15/14 · подпись 12
+   ========================================================== */
+:root {
+  --t-h3: 19px; --t-m: 15px; --t-s: 14px; --t-cap: 12px;
+}
+@media (min-width: 1024px) {
+  :root { --t-h3: calc(26 * var(--u)); --t-m: max(15px, calc(17 * var(--u))); --t-s: max(14px, calc(15 * var(--u))); --t-cap: max(12px, calc(12 * var(--u))); }
+}
+/* H3 */
+.h3-4, .tb4__h, .b2c .b2p__h, .kc__price { font-size: var(--t-h3) !important; line-height: 1.22; }
+@media (max-width: 1023px) { .b2c .b2p__h { font-size: 18px !important; } }
+/* текст M */
+.lead4, .tb4__lead, .tb4__list li, .tb4__tab, .k3__sub, .k3__txt, .k3__lead, .kc__name, .k3d__p--msg p { font-size: var(--t-m) !important; }
+/* текст S */
+.b2c__p, .b2v__sub { font-size: var(--t-s) !important; }
+/* подписи */
+.tb4__hint, .k3 .cnt-xs, .kat .cnt-xs { font-size: var(--t-cap) !important; }
+/* заголовки без лесенок: 3D-заголовок по левому краю, без отступа второй строки */
+.k3d .k3d__title, .k3d .k3d__title span { text-align: left !important; margin-left: 0 !important; padding-left: 0 !important; }
+h2, h3 { text-wrap: balance; }
+
+/* ==========================================================
+   Футер · лаконичный: логотип и колонки ссылок, линия, по центру кнопки связи и копирайт
+   ========================================================== */
+.ft { background: var(--ink); color: #f3f1ee; padding: 56px 0 40px; }
+.ft__box { padding: 0 var(--pad); }
+.ft__top { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 20px; padding-bottom: 40px; border-bottom: 1px solid rgba(255, 255, 255, .22); }
+.ft__logo { grid-column: 1 / -1; display: grid; gap: 8px; color: inherit; }
+.ft__word { font-family: var(--mont); font-size: 22px; letter-spacing: .42em; font-weight: 500; }
+.ft__desc { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: rgba(243, 241, 238, .62); }
+.ft__col { display: grid; gap: 10px; align-content: start; }
+.ft__col a { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: inherit; transition: opacity .3s; }
+.ft__col a:hover { opacity: .6; }
+.ft__bottom { display: grid; justify-items: center; gap: 18px; padding-top: 44px; }
+.ft__msgs { display: flex; gap: 10px; }
+.ft__msgs a { width: 42px; height: 42px; border: 1px solid rgba(255, 255, 255, .5); border-radius: 50%; display: grid; place-items: center; color: inherit; transition: background .3s, color .3s; }
+.ft__msgs a:hover { background: #fff; color: var(--ink); }
+.ft__msgs svg { width: 18px; height: 18px; }
+.ft__copy { font-size: 12px; color: rgba(243, 241, 238, .62); text-align: center; }
+.ft__copy a { color: inherit; }
+@media (min-width: 1024px) {
+  .ft { padding: calc(88 * var(--u)) 0 calc(64 * var(--u)); }
+  .ft__box { width: calc(1440 * var(--u)); margin: 0 auto; padding: 0 calc(62 * var(--u)); }
+  .ft__top { grid-template-columns: 1.6fr repeat(4, auto); column-gap: calc(80 * var(--u)); padding-bottom: calc(64 * var(--u)); }
+  .ft__logo { grid-column: auto; gap: calc(10 * var(--u)); }
+  .ft__word { font-size: calc(26 * var(--u)); }
+  .ft__desc, .ft__col a, .ft__copy { font-size: max(11px, calc(12 * var(--u))); }
+  .ft__col { gap: calc(12 * var(--u)); }
+  .ft__bottom { padding-top: calc(80 * var(--u)); gap: calc(24 * var(--u)); }
+  .ft__msgs a { width: calc(44 * var(--u)); height: calc(44 * var(--u)); }
+}
+@media (max-width: 599px) {
+  .k3d .k3d__l1, .k3d .k3d__l2 { display: inline; }
+  .kat .h2-4 br, .k3 .h2-4 br { display: none; }
+}
