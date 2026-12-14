@@ -394,3 +394,17 @@ h2, h3 { text-wrap: balance; }
 /* одна стеклянная пилюля — сверху фото */
 .b2c__pills { top: 10px; bottom: auto; }
 @media (min-width: 1024px) { .b2c__pills { top: calc(14 * var(--u)); bottom: auto; } }
+
+/* --- 14.12 поздно: без гигантских дыр между блоками — ровный шаг секций --- */
+.b2c { padding-bottom: 40px; }
+.b2c__row { padding-bottom: 16px; }
+.tb4 { padding: 40px 0 56px; }
+@media (min-width: 1024px) {
+  .b2c { padding-bottom: calc(56 * var(--u)); }
+  .b2c__row { padding-bottom: calc(24 * var(--u)); }
+  .tb4 { padding: calc(56 * var(--u)) 0 calc(96 * var(--u)); }
+}
+@media (max-width: 1023px) {
+  .k3 { padding-bottom: 40px; }
+  .k3d__pin { align-content: start; padding-top: 88px; }
+}
