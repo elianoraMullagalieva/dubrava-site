@@ -136,3 +136,41 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
 
 /* --- 14.12 ночь: заголовок, отзывы и кнопка чуть выше — больше воздуха до плашки «Почему DUBRAVA» --- */
 @media (min-width: 1024px) { .hero-b4 .pass4 { margin-top: calc(44 * var(--hu)); } }
+
+/* ==========================================================
+   Версия 3 · блок 02 «плашка на кадре» (реф Mairen, 14.12):
+   слева метка, заголовок со смещением; кадр на всю ширину; белая плашка — короткий заголовок, фото, подпись
+   ========================================================== */
+.b2p { padding: 72px 0 0; }
+.b2p__head { padding: 0 var(--pad); display: grid; gap: 14px; }
+.b2p__label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.b2p__sq { width: 6px; height: 6px; background: currentColor; flex: none; display: inline-block; }
+.b2p__stage { position: relative; margin-top: 32px; height: max(560px, 78svh); overflow: hidden; color: #fff; }
+.b2p__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.b2p__cards { position: absolute; left: var(--pad); right: var(--pad); bottom: 56px; cursor: pointer; }
+.b2p__card { display: none; background: var(--card); color: var(--ink); padding: 14px 14px 16px; border-radius: var(--radius); }
+.b2p__card.is-on { display: grid; gap: 12px; animation: b2pin .5s var(--ease-out, ease-out) both; }
+@keyframes b2pin { from { transform: translateY(10px); } to { transform: none; } }
+.b2p__h { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; line-height: 1.2; }
+.b2p__card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.b2p__p { font-size: 13px; line-height: 1.45; color: var(--muted); white-space: nowrap; }
+.b2p__circle { position: absolute; left: var(--pad); top: 20px; width: 112px; height: 112px; border-radius: 50%; background: var(--card); color: var(--ink); display: grid; place-items: center; text-align: center; font-size: 13px; line-height: 1.25; transition: transform .4s var(--ease); }
+.b2p__circle:hover { transform: scale(1.05); }
+.b2p__count, .b2p__next { position: absolute; bottom: 20px; color: #fff; font-size: 12px; }
+.b2p__count { left: var(--pad); }
+.b2p__next { right: var(--pad); background: none; border: 0; padding: 0; cursor: pointer; }
+@media (min-width: 1024px) {
+  .b2p { padding-top: calc(110 * var(--u)); }
+  .b2p__head { width: calc(1440 * var(--u)); margin: 0 auto; padding: 0 calc(62 * var(--u)); grid-template-columns: calc(318 * var(--u)) 1fr; gap: 0; align-items: start; }
+  .b2p__label { margin-top: calc(10 * var(--u)); font-size: max(12px, calc(13 * var(--u))); }
+  .b2p__stage { margin-top: calc(56 * var(--u)); height: min(calc(800 * var(--u)), 92svh); }
+  .b2p__cards { left: 50%; right: auto; bottom: auto; top: 50%; translate: 0 -50%; width: calc(330 * var(--u)); }
+  .b2p__card { padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(18 * var(--u)); gap: calc(14 * var(--u)); }
+  .b2p__h { font-size: calc(15 * var(--u)); gap: calc(8 * var(--u)); }
+  .b2p__p { font-size: max(12px, calc(13 * var(--u))); }
+  .b2p__circle { left: auto; right: calc(50% + 70 * var(--u)); top: 50%; translate: 0 -50%; width: calc(190 * var(--u)); height: calc(190 * var(--u)); font-size: calc(17 * var(--u)); }
+  .b2p__count, .b2p__next { bottom: auto; top: 50%; translate: 0 -50%; font-size: max(11px, calc(12 * var(--u))); }
+  .b2p__count { left: calc(62 * var(--u)); }
+  .b2p__next { right: calc(62 * var(--u)); }
+}
+@media (max-width: 1023px) { .b2p__card img { aspect-ratio: 2 / 1; } .b2p__cards { bottom: 48px; } }
