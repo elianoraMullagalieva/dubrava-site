@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
   <link rel="stylesheet" href="css/v3.css?v=29">
-  <link rel="stylesheet" href="css/ver.css?v=1">
+  <link rel="stylesheet" href="css/ver.css?v=5">
 </head>
 <body data-hero="2">
 
@@ -42,6 +42,7 @@
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 9H20M4 15H13" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5L10 17.5L19 7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
   <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 11.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM5 19.5c.9-3.4 3.7-5.5 7-5.5s6.1 2.1 7 5.5" fill="none" stroke="currentColor" stroke-width="1.25"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
   <symbol id="i-tg" viewBox="0 0 24 24"><path d="M20.5 4.5 3.5 11.2l5.6 2.1 2.1 6.2 3.1-3.7 4.6 3.4 1.6-14.7ZM9.1 13.3l8.4-6.1-6.3 7.4" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4.5 19.5l1.2-3.6A8 8 0 1 1 8.6 18.6L4.5 19.5Z" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/><path d="M9.3 8.7c.3-.6.8-.6 1 0l.6 1.3c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.5 2.1 2.7 2.7l.5-.5c.2-.2.5-.3.8-.2l1.3.6c.6.2.6.7 0 1-1 .6-2.3.6-3.6-.1-1.5-.8-2.7-2-3.5-3.5-.7-1.3-.7-2.6-.1-3.6Z" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
   <!-- пиктограммы кухни, сетка 48 -->
@@ -65,12 +66,13 @@
       <a href="#catalog">Каталог</a><a href="#steps">Этапы</a><a href="#cases">Проекты</a><a href="#calc">Расчёт</a>
     </nav>
     <div class="hdr__right">
-      <a class="hdr__rating" href="#cases" aria-label="Рейтинг 5,0 на Яндекс Картах"><span class="hdr__num">5,0</span><svg viewBox="0 0 232.26 40" aria-hidden="true"><use href="#i-yandex"/></svg></a>
+      <a class="hdr__rating hdr__rating--rev" href="#cases" aria-label="Рейтинг 5,0, 145 отзывов на Яндекс Картах"><span class="hdr__rev-top"><span class="hdr__num">5,0</span><span class="hdr__rev-cnt">·&nbsp;145&nbsp;отзывов</span></span><svg viewBox="0 0 232.26 40" aria-hidden="true"><use href="#i-yandex"/></svg></a>
       <div class="hdr__call">
         <a class="hdr__phone" href="tel:+79000000000">+7 (900) 000-00-00</a>
         <p class="status" data-status><i class="sq" data-status-sq></i><span data-status-text>сейчас работаем</span></p>
       </div>
       <span class="hdr__msgs">
+        <a class="msg-btn msg-btn--call" href="tel:+79000000000" aria-label="Позвонить"><svg><use href="#i-phone"/></svg></a>
         <a class="msg-btn msg-btn--tg" href="#" aria-label="Telegram"><svg><use href="#i-tg"/></svg></a>
         <a class="msg-btn msg-btn--wa" href="#" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
       </span>
@@ -99,7 +101,6 @@
       <span class="line-up"><span>с гарантией 5 лет</span></span>
       <span class="line-up"><span>за 21 день</span></span>
     </h1>
-    <p class="hero-b4__rating fade-in"><span class="stars" aria-hidden="true">★★★★★</span>5,0 · 145 отзывов на Яндекс Картах</p>
     <a class="btn4 hero-cta fade-in" href="#calc"><span>Рассчитать стоимость и&nbsp;получить каталог</span><span>→</span></a>
 
     <!-- паспорт кухни: свисает с фото на бумагу -->
@@ -136,7 +137,7 @@
     <h2 class="h2-4 b2v__title">Кухня на&nbsp;20% <br>дешевле салона</h2>
 
     <article class="b2v__card b2v__card--1 reveal">
-      <div class="b2v__photo"><img src="img/v2/b2-fabrika-01.jpg" width="1048" height="1400" loading="lazy" alt="Цех DUBRAVA: мастер, технолог и сборщик собирают корпуса кухни"></div>
+      <div class="b2v__photo"><img src="img/v2/b2-fabrika-02.jpg" width="1047" height="1400" loading="lazy" alt="Цех DUBRAVA: мастер, технолог и сборщик собирают корпуса кухни"></div>
       <p class="b2v__h b2v__h--wide">Своя фабрика в <br>Подмосковье — делаем <br>кухни без посредников</p>
       <p class="txt-s b2v__note">наценка дилера и&nbsp;шоурума не&nbsp;закладывается<br>в&nbsp;цену, каждая кухня с&nbsp;сертификатом</p>
     </article>
@@ -162,10 +163,8 @@
   <div class="k3d__pin">
     <div class="k3d__text">
       <h2 class="h2-4 k3d__title"><span class="k3d__l1">3D-проект вашей кухни</span> <span class="k3d__l2">бесплатно</span></h2>
-      <div class="k3d__p">
-        <!-- плашка дизайнера: аватар — монограмма, пока нет фото дизайнера -->
-        <div class="k3d__who"><span class="k3d__ava" aria-hidden="true">D</span><span class="k3d__who-t"><span class="cnt-xs">дизайнер DUBRAVA</span>Продумаю всё —<br>от&nbsp;торцов и&nbsp;фасадов до&nbsp;фурнитуры</span></div>
-        <p>Соберу проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</p>
+      <div class="k3d__p k3d__p--msg">
+        <div class="k3d__who k3d__who--msg"><img class="k3d__ava k3d__ava--ph" src="img/v2/dizayner.jpg" width="160" height="160" alt="" loading="lazy"><span class="k3d__who-t"><span class="cnt-xs">дизайнер DUBRAVA</span>Соберу проект по&nbsp;вашим размерам за&nbsp;24&nbsp;часа</span></div>
       </div>
       <ol class="k3__idx k3d__list" aria-label="Что открыть на кухне">
         <li><button type="button" class="k3d__pill" data-open="cutlery"><i></i>Приборы</button></li>
