@@ -192,3 +192,53 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
   .b2c__p { font-size: max(13px, calc(14 * var(--u))); white-space: nowrap; }
 }
 .b2c__row { scroll-padding-inline: var(--pad); }
+
+/* --- 14.12 поздно: версия 4 — заголовок блока 02 по левому краю, плашки шире по тексту --- */
+@media (min-width: 1024px) {
+  .b2c__head { grid-template-columns: 1fr; row-gap: calc(14 * var(--u)); }
+  .b2c__head .b2p__label { margin-top: 0; }
+  .b2c .b2p__h { font-size: calc(16 * var(--u)); }
+}
+
+/* ==========================================================
+   Версия 4 · блок 04 «Точно в срок»: переключатели с миниатюрой + текст и фото
+   ========================================================== */
+.tb4 { padding: 72px 0; }
+.tb4__box { padding: 0 var(--pad); }
+.tb4__head { display: grid; gap: 14px; }
+.tb4__lead { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.tb4__hint { margin-top: 32px; color: var(--muted); }
+.tb4__tabs { display: flex; gap: 6px; margin-top: 12px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.tb4__tabs::-webkit-scrollbar { display: none; }
+.tb4__tab { flex: none; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; transition: color .3s, background .3s; }
+.tb4__tab img { width: 56px; height: 42px; object-fit: cover; display: block; border-radius: var(--radius); }
+.tb4__tab:hover { color: var(--ink); }
+.tb4__tab.is-on { color: var(--ink); background: var(--card); border-bottom-color: var(--ink); }
+.tb4__pane { display: grid; gap: 24px; margin-top: 28px; }
+.tb4__pane.is-on { animation: b2pin .5s ease-out both; }
+.tb4__h { font-size: 22px; font-weight: 600; line-height: 1.15; }
+.tb4__list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 12px; }
+.tb4__list li { position: relative; padding-left: 18px; font-size: 15px; line-height: 1.5; }
+.tb4__list li::before { content: ''; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; background: var(--ink); }
+.tb4__txt .btn4 { margin-top: 24px; }
+.tb4__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: var(--radius); }
+@media (max-width: 1023px) { .tb4__lead br, .tb4__list br, .tb4 h2 br { display: none; } .tb4__photo { order: -1; } }
+@media (min-width: 1024px) {
+  .tb4 { padding: calc(110 * var(--u)) 0; }
+  .tb4__box { width: calc(1440 * var(--u)); margin: 0 auto; padding: 0 calc(62 * var(--u)); }
+  .tb4__head { gap: calc(14 * var(--u)); }
+  .tb4__lead { font-size: max(14px, calc(16 * var(--u))); margin-top: calc(6 * var(--u)); }
+  .tb4__hint { margin-top: calc(56 * var(--u)); font-size: max(11px, calc(12 * var(--u))); }
+  .tb4__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: calc(14 * var(--u)); overflow: visible; }
+  .tb4__tab { gap: calc(16 * var(--u)); padding: calc(12 * var(--u)); font-size: calc(17 * var(--u)); }
+  .tb4__tab img { width: calc(84 * var(--u)); height: calc(62 * var(--u)); }
+  .tb4__pane { grid-template-columns: 1fr calc(660 * var(--u)); column-gap: calc(60 * var(--u)); align-items: center; margin-top: calc(40 * var(--u)); }
+  .tb4__h { font-size: calc(34 * var(--u)); }
+  .tb4__list { margin-top: calc(28 * var(--u)); gap: calc(16 * var(--u)); }
+  .tb4__list li { font-size: max(14px, calc(17 * var(--u))); padding-left: calc(22 * var(--u)); white-space: nowrap; }
+  .tb4__txt .btn4 { margin-top: calc(36 * var(--u)); width: calc(280 * var(--u)); min-height: calc(52 * var(--u)); font-size: calc(14 * var(--u)); }
+  .tb4__photo img { aspect-ratio: 4 / 3; }
+}
+.tb4__pane[hidden] { display: none; }
+/* без футера страница заканчивается каталогом — внизу ровный отступ, без пустого поля */
+@media (min-width: 1024px) { .kat { padding-bottom: calc(96 * var(--u)); } }
