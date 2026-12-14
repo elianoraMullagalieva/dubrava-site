@@ -5,6 +5,7 @@
 
   /* ---------- 02 · горизонтальный скролл: вертикальная прокрутка двигает трек влево ---------- */
   const hs = $('[data-hs]'), track = $('[data-hs-track]');
+  if (!hs || !track) return; // в версии 2 блок 02 без горизонтального скролла
   const segs = $$('.prog__seg i'), num = $('[data-hs-num]');
   const desk = matchMedia('(min-width: 1024px)');
   let len = 0;

@@ -59,3 +59,19 @@ assert 'kat__own' not in s.split('</style>')[-1].split('<footer')[0] or True
 # шрифт клиентской версии — её выбор 10.12 на fonts.html: заголовки Montserrat, текст Wix Madefor Display (как по умолчанию)
 (here / 'client.html').write_text(s)
 print('client.html', len(s))
+
+# ---------- client-1.html / client-2.html: клиентские версии 14.12 ----------
+# версия 1 = client.html + белая кнопка на первом экране + стеклянная плашка «21 день», больше ничего
+base = (here / 'client.html').read_text()
+v1 = base.replace('<link rel="stylesheet" href="css/v3.css?v=29">', '<link rel="stylesheet" href="css/v3.css?v=29">\n  <link rel="stylesheet" href="css/ver.css?v=1">')
+h = v1.index('<section class="hero-b4"')
+r = v1.index('</p>', v1.index('<p class="hero-b4__rating', h)) + 4
+v1 = v1[:r] + '\n    <a class="btn4 hero-cta fade-in" href="#calc"><span>Рассчитать стоимость и&nbsp;получить каталог</span><span>→</span></a>' + v1[r:]
+v1 = v1.replace('<article class="vplq fade-in"', '<article class="vplq vplq--glass fade-in"', 1)
+assert 'hero-cta' in v1 and 'vplq--glass' in v1 and 'ver.css' in v1
+(here / 'client-1.html').write_text(v1); print('client-1.html', len(v1))
+# версия 2 = версия 1, блок 02 — три карточки в один экран вместо горизонтального скролла
+a = v1.index('<!-- ===================== 02 · ВЫГОДЫ'); b = v1.index('</section>', v1.index('<section class="hs"')) + len('</section>')
+v2 = v1[:a] + (here / 'parts' / 'b2-v2.html').read_text().rstrip() + v1[b:]
+v2 = v2.replace('<title>DUBRAVA — кухни на заказ за 21 день</title>', '<title>DUBRAVA — кухни на заказ за 21 день · версия 2</title>')
+(here / 'client-2.html').write_text(v2); print('client-2.html', len(v2))
