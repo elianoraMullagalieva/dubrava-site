@@ -427,3 +427,9 @@ h2, h3 { text-wrap: balance; }
   .k3d__p.k3d__p--msg { max-width: 250px; }
   .b2c__card { flex-basis: 46%; }
 }
+
+/* 14.12 её правка: заголовки карточек выгод компактнее */
+@media (min-width: 1024px) {
+  .b2c .b2p__h { font-size: calc(21 * var(--u)) !important; line-height: 1.2; }
+  .b2c__cap { padding: calc(22 * var(--u)) calc(8 * var(--u)) calc(26 * var(--u)); gap: calc(10 * var(--u)); }
+}
