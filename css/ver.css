@@ -242,3 +242,45 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
 .tb4__pane[hidden] { display: none; }
 /* без футера страница заканчивается каталогом — внизу ровный отступ, без пустого поля */
 @media (min-width: 1024px) { .kat { padding-bottom: calc(96 * var(--u)); } }
+
+/* --- 14.12 ночь: без номеров у фактов паспорта; H2 на мобилке крупнее на ~25% --- */
+.hero-b4 .pass4__fact--nonum { padding-top: 0; }
+@media (max-width: 599px) {
+  .h2-4 { font-size: clamp(26px, 7.5vw, 31px); }
+  .hero-b4 .pass4__fact--nonum { grid-template-columns: 84px 1fr; }
+}
+
+/* --- версия 4 · блок 02: карточки-полароиды — белая рамка, фото квадратом, подпись на широком поле снизу --- */
+.b2c__head { margin-bottom: 0; }
+.b2c__row { padding-block: 6px 28px; }
+.b2c__card { background: #fff; padding: 12px 12px 0; gap: 0; box-shadow: 0 1px 2px rgba(40, 30, 20, .05), 0 18px 34px -24px rgba(40, 30, 20, .35); }
+.b2c__card img { aspect-ratio: 1 / 1; }
+.b2c__cap { padding: 22px 6px 26px; display: grid; gap: 10px; }
+.b2c .b2p__h { align-items: flex-start; font-size: 19px; font-weight: 500; line-height: 1.25; gap: 10px; }
+.b2c .b2p__sq { margin-top: calc((1.25em - 6px) / 2); }
+.b2c__p { font-size: 14px; line-height: 1.5; text-wrap: pretty; }
+@media (max-width: 1023px) { .b2c__p br { display: none; } }
+@media (min-width: 1024px) {
+  .b2c__row { gap: calc(28 * var(--u)); padding-block: calc(8 * var(--u)) calc(30 * var(--u)); margin-top: calc(48 * var(--u)); }
+  .b2c__card { padding: calc(16 * var(--u)) calc(16 * var(--u)) 0; gap: 0; transition: transform .6s var(--ease, ease), box-shadow .6s; }
+  .b2c__card:nth-child(1) { transform: rotate(-1.4deg); }
+  .b2c__card:nth-child(2) { transform: rotate(.9deg) translateY(calc(14 * var(--u))); }
+  .b2c__card:nth-child(3) { transform: rotate(-.6deg); }
+  .b2c__card:hover { transform: none; box-shadow: 0 1px 2px rgba(40, 30, 20, .06), 0 26px 44px -26px rgba(40, 30, 20, .45); }
+  .b2c__card img { aspect-ratio: 1 / 1; }
+  .b2c__cap { padding: calc(28 * var(--u)) calc(8 * var(--u)) calc(34 * var(--u)); gap: calc(14 * var(--u)); }
+  .b2c .b2p__h { font-size: calc(22 * var(--u)); gap: calc(12 * var(--u)); }
+  .b2c .b2p__sq { width: calc(7 * var(--u)); height: calc(7 * var(--u)); margin-top: calc((1.25em - 7 * var(--u)) / 2); }
+  .b2c__p { font-size: max(13px, calc(15 * var(--u))); }
+}
+/* её правка: полароиды без наклона, тень мягче; на мобилке заголовок карточки в 2 строки, подпись без рваных строк */
+.b2c__card { box-shadow: 0 10px 30px -22px rgba(40, 30, 20, .22); }
+@media (min-width: 1024px) {
+  .b2c__card:nth-child(n) { transform: none; }
+  .b2c__card:hover { transform: translateY(calc(-4 * var(--u))); box-shadow: 0 16px 36px -24px rgba(40, 30, 20, .28); }
+}
+@media (max-width: 1023px) {
+  .b2c__card { flex-basis: 86%; }
+  .b2c .b2p__h { font-size: 18px; }
+  .b2c__p { text-wrap: balance; }
+}
