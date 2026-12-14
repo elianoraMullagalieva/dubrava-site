@@ -133,3 +133,6 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
 .fsw button { padding: 8px 12px; border-radius: 100px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .fsw button[data-fsw="mont"] { font-family: "Montserrat", sans-serif; }
 .fsw button[aria-pressed="true"] { background: #fff; color: #1b1917; }
+
+/* --- 14.12 ночь: заголовок, отзывы и кнопка чуть выше — больше воздуха до плашки «Почему DUBRAVA» --- */
+@media (min-width: 1024px) { .hero-b4 .pass4 { margin-top: calc(44 * var(--hu)); } }
