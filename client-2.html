@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
   <link rel="stylesheet" href="css/v3.css?v=29">
-  <link rel="stylesheet" href="css/ver.css?v=19">
+  <link rel="stylesheet" href="css/ver.css?v=23">
 </head>
 <body data-hero="2">
 
@@ -314,6 +314,15 @@
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=8"></script>
 <script src="js/v3.js?v=13"></script>
+<div class="psw" role="group" aria-label="Плашка «Почему DUBRAVA» на телефоне"><span class="fsw__cap">плашка</span><button type="button" data-psw="a">А</button><button type="button" data-psw="b">Б</button><button type="button" data-psw="c">В</button></div>
+<script>
+(function () {
+  var r = document.documentElement, q = new URLSearchParams(location.search).get('pq');
+  function set(v) { r.dataset.pq = v; document.querySelectorAll('[data-psw]').forEach(function (b) { b.classList.toggle('is-on', b.dataset.psw === v); }); }
+  set(/^[abc]$/.test(q || '') ? q : 'b');
+  document.querySelectorAll('[data-psw]').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.psw); var u = new URL(location.href); u.searchParams.set('pq', b.dataset.psw); history.replaceState(null, '', u); }); });
+})();
+</script>
 <div class="fsw" role="group" aria-label="Шрифт заголовков"><span class="fsw__cap">заголовки</span><button type="button" data-fsw="mont">Montserrat</button><button type="button" data-fsw="wix">Wix Madefor</button></div>
 <script>
 (function () {

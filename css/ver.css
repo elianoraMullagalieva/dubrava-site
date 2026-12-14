@@ -342,3 +342,55 @@ h2, h3 { text-wrap: balance; }
   .k3d .k3d__l1, .k3d .k3d__l2 { display: inline; }
   .kat .h2-4 br, .k3 .h2-4 br { display: none; }
 }
+
+/* --- 14.12 ночь: карточки без квадратика; сокращённое — пилюлями на фото --- */
+.b2c .b2p__h { display: block; }
+.b2c__ph { position: relative; }
+.b2c__pills { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+.b2c__pills .pill4 { padding: 6px 11px; font-size: 11px; }
+@media (min-width: 1024px) {
+  .b2c__pills { left: calc(14 * var(--u)); right: calc(14 * var(--u)); bottom: calc(14 * var(--u)); gap: calc(6 * var(--u)); }
+  .b2c__pills .pill4 { padding: calc(7 * var(--u)) calc(13 * var(--u)); font-size: max(11px, calc(12 * var(--u))); }
+}
+
+/* --- мобилка: «Почему DUBRAVA» с мини-картинкой, варианты А/Б/В --- */
+.psw { display: none; }
+@media (max-width: 1023px) {
+  .psw { position: fixed; left: 12px; bottom: 60px; z-index: 60; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 100px; background: rgba(20, 18, 16, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font: 500 12px/1 var(--wix); }
+  .psw button { padding: 8px 12px; border-radius: 100px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+  .psw button.is-on { background: #fff; color: #1b1917; }
+  .hero-b4 .pass4 .pass4__photo { display: block; overflow: hidden; }
+  .hero-b4 .pass4__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* А — мини-картинка перед «Почему DUBRAVA» */
+  html[data-pq="a"] .hero-b4 .pass4 { grid-template-columns: 44px 1fr; grid-template-areas: "ph top" "fa fa"; column-gap: 12px; }
+  html[data-pq="a"] .hero-b4 .pass4__photo { grid-area: ph; width: 44px; height: 44px; aspect-ratio: auto; border-radius: var(--radius); }
+  html[data-pq="a"] .hero-b4 .pass4__top { grid-area: top; align-self: center; }
+  html[data-pq="a"] .hero-b4 .pass4__facts { grid-area: fa; }
+  /* Б — полоса-фото сверху плашки, отделяет её от кнопки */
+  html[data-pq="b"] .hero-b4 .pass4 { padding-top: 0; grid-template-areas: "ph" "top" "fa"; }
+  html[data-pq="b"] .hero-b4 .pass4__photo { grid-area: ph; margin: 0 -20px 4px; height: 128px; aspect-ratio: auto; }
+  html[data-pq="b"] .hero-b4 .pass4__photo img { object-position: 50% 58%; }
+  html[data-pq="b"] .hero-b4 .pass4__top { grid-area: top; }
+  html[data-pq="b"] .hero-b4 .pass4__facts { grid-area: fa; }
+  /* В — узкая фото-колонка слева от фактов */
+  html[data-pq="c"] .hero-b4 .pass4 { grid-template-columns: 96px 1fr; grid-template-areas: "top top" "ph fa"; column-gap: 16px; }
+  html[data-pq="c"] .hero-b4 .pass4__photo { grid-area: ph; height: 100%; aspect-ratio: auto; }
+  html[data-pq="c"] .hero-b4 .pass4__top { grid-area: top; }
+  html[data-pq="c"] .hero-b4 .pass4__facts { grid-area: fa; }
+  html[data-pq="c"] .hero-b4 .pass4__fact--nonum { grid-template-columns: 1fr; }
+  html[data-pq="c"] .hero-b4 .pass4__fact .num4 { font-size: 24px; }
+}
+
+/* --- блок «Точно в срок» на мобилке: ровные строки, три вкладки одной сеткой --- */
+@media (max-width: 1023px) {
+  .tb4__lead, .tb4__hint, .tb4__list li, .tb4__h { text-wrap: balance; }
+  .tb4__tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; overflow: visible; }
+  .tb4__tab { flex-direction: column; align-items: stretch; gap: 8px; padding: 6px 6px 10px; font-size: 12px !important; line-height: 1.3; text-align: left; }
+  .tb4__tab img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  .tb4__tab span { text-wrap: balance; }
+}
+/* мобилка: строка «5,0 · 145 отзывов» не прижимается к заголовку */
+@media (max-width: 1023px) { .hero-b4__rating { margin-top: 14px !important; } .hero-b4__title + .hero-b4__rating { margin-top: 14px !important; } }
+/* одна стеклянная пилюля — сверху фото */
+.b2c__pills { top: 10px; bottom: auto; }
+@media (min-width: 1024px) { .b2c__pills { top: calc(14 * var(--u)); bottom: auto; } }
