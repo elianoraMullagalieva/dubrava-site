@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
   <link rel="stylesheet" href="css/v3.css?v=29">
-  <link rel="stylesheet" href="css/ver.css?v=5">
+  <link rel="stylesheet" href="css/ver.css?v=7">
 </head>
 <body data-hero="2">
 
@@ -137,22 +137,20 @@
 
     <article class="b2v__card b2v__card--1 reveal">
       <div class="b2v__photo"><img src="img/v2/b2-fabrika-02.jpg" width="1047" height="1400" loading="lazy" alt="Цех DUBRAVA: мастер, технолог и сборщик собирают корпуса кухни"></div>
-      <p class="b2v__h b2v__h--wide">Своя фабрика в <br>Подмосковье — делаем <br>кухни без посредников</p>
-      <p class="txt-s b2v__note">наценка дилера и&nbsp;шоурума не&nbsp;закладывается<br>в&nbsp;цену, каждая кухня с&nbsp;сертификатом</p>
+      <h3 class="b2v__h">Своя фабрика в&nbsp;Подмосковье, <br>без посредников</h3>
+      <p class="b2v__sub">Без наценки дилера и&nbsp;шоурума, <br>каждая кухня с&nbsp;сертификатом</p>
     </article>
 
     <article class="b2v__card b2v__card--2 reveal">
       <div class="b2v__photo"><img src="img/bordo-sverhu.png" width="960" height="1280" loading="lazy" alt="Бордовая кухня сверху: остров, апельсины на столешнице"></div>
       <h3 class="b2v__h">Рассрочка 0% на&nbsp;12&nbsp;мес <br>без первого взноса</h3>
-      <p class="lead4 b2v__lead">Платёж от&nbsp;9&nbsp;900&nbsp;₽ в&nbsp;месяц <br>или оплата по&nbsp;этапам заказа</p>
-      <p class="txt-s b2v__note">оформим за&nbsp;15&nbsp;минут прямо в&nbsp;шоуруме, <br>без справок о&nbsp;доходе</p>
+      <p class="b2v__sub">От&nbsp;9&nbsp;900&nbsp;₽ в&nbsp;месяц, оформим за&nbsp;15&nbsp;минут <br>в&nbsp;шоуруме без справок о&nbsp;доходе</p>
     </article>
 
     <article class="b2v__card b2v__card--3 reveal">
       <div class="b2v__photo"><img src="img/bordo-polubokom.png" width="960" height="1280" loading="lazy" alt="Проект бордовой кухни: каменный остров, барные стулья, ниша-арка"></div>
       <h3 class="b2v__h">3D-проект кухни <br>за&nbsp;1&nbsp;день — до&nbsp;оплаты</h3>
-      <p class="lead4 b2v__lead">Дизайнер приедет с&nbsp;образцами <br>фасадов и&nbsp;столешниц</p>
-      <p class="txt-s b2v__note">увидите кухню в&nbsp;своём интерьере <br>и&nbsp;поправите её до&nbsp;запуска в&nbsp;цех</p>
+      <p class="b2v__sub">Дизайнер приедет с&nbsp;образцами — увидите <br>кухню в&nbsp;своём интерьере до&nbsp;запуска в&nbsp;цех</p>
     </article>
   </div>
 </section>
@@ -330,5 +328,18 @@
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=8"></script>
 <script src="js/v3.js?v=13"></script>
+<div class="fsw" role="group" aria-label="Шрифт заголовков"><span class="fsw__cap">заголовки</span><button type="button" data-fsw="mont">Montserrat</button><button type="button" data-fsw="wix">Wix Madefor</button></div>
+<script>
+(function () {
+  var r = document.documentElement, bs = document.querySelectorAll('[data-fsw]');
+  function set(v, push) {
+    if (v === 'wix') r.dataset.type = 'wix'; else delete r.dataset.type;
+    bs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.fsw === (v === 'wix' ? 'wix' : 'mont')); });
+    if (push) { var u = new URL(location.href); if (v === 'wix') u.searchParams.set('type', 'wix'); else u.searchParams.delete('type'); history.replaceState(null, '', u); }
+  }
+  set(r.dataset.type === 'wix' ? 'wix' : 'mont');
+  bs.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.fsw, true); }); });
+})();
+</script>
 </body>
 </html>

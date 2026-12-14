@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="css/style.css?v=7">
   <link rel="stylesheet" href="css/a4.css?v=7">
   <link rel="stylesheet" href="css/v3.css?v=29">
-  <link rel="stylesheet" href="css/ver.css?v=5">
+  <link rel="stylesheet" href="css/ver.css?v=7">
 </head>
 <body data-hero="2">
 
@@ -358,5 +358,18 @@
 <script src="js/main.js?v=7"></script>
 <script src="js/a4.js?v=8"></script>
 <script src="js/v3.js?v=13"></script>
+<div class="fsw" role="group" aria-label="Шрифт заголовков"><span class="fsw__cap">заголовки</span><button type="button" data-fsw="mont">Montserrat</button><button type="button" data-fsw="wix">Wix Madefor</button></div>
+<script>
+(function () {
+  var r = document.documentElement, bs = document.querySelectorAll('[data-fsw]');
+  function set(v, push) {
+    if (v === 'wix') r.dataset.type = 'wix'; else delete r.dataset.type;
+    bs.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.fsw === (v === 'wix' ? 'wix' : 'mont')); });
+    if (push) { var u = new URL(location.href); if (v === 'wix') u.searchParams.set('type', 'wix'); else u.searchParams.delete('type'); history.replaceState(null, '', u); }
+  }
+  set(r.dataset.type === 'wix' ? 'wix' : 'mont');
+  bs.forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.fsw, true); }); });
+})();
+</script>
 </body>
 </html>
