@@ -408,3 +408,5 @@ h2, h3 { text-wrap: balance; }
   .k3 { padding-bottom: 40px; }
   .k3d__pin { align-content: start; padding-top: 88px; }
 }
+/* пилюля читается и на светлых фото: стекло чуть темнее */
+.b2c__pills .pill4--photo { background: rgba(28, 24, 20, .42); border-color: rgba(255, 255, 255, .28); }
