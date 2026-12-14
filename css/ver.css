@@ -355,7 +355,7 @@ h2, h3 { text-wrap: balance; }
 
 /* --- мобилка: «Почему DUBRAVA» с мини-картинкой, варианты А/Б/В --- */
 .psw { display: none; }
-@media (max-width: 1023px) {
+@media (max-width: 599px) {
   .psw { position: fixed; left: 12px; bottom: 60px; z-index: 60; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 100px; background: rgba(20, 18, 16, .72); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #fff; font: 500 12px/1 var(--wix); }
   .psw button { padding: 8px 12px; border-radius: 100px; border: 0; background: transparent; color: inherit; font: inherit; cursor: pointer; }
   .psw button.is-on { background: #fff; color: #1b1917; }
@@ -410,3 +410,20 @@ h2, h3 { text-wrap: balance; }
 }
 /* пилюля читается и на светлых фото: стекло чуть темнее */
 .b2c__pills .pill4--photo { background: rgba(28, 24, 20, .42); border-color: rgba(255, 255, 255, .28); }
+
+/* --- планшеты 600–1023: заголовки крупнее; 3D — заголовок в 2 строки, сообщение дизайнера сбоку, кухня ниже --- */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .h2-4 { font-size: clamp(30px, 4.4vw, 42px) !important; }
+  .k3d__pin { grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; row-gap: 20px; padding: 96px 40px 24px; }
+  .k3d .k3d__title { grid-column: 1; align-self: center; }
+  .k3d .k3d__l1, .k3d .k3d__l2 { display: block; }
+  .k3d__p.k3d__p--msg { grid-column: 2; align-self: center; max-width: 300px; }
+  .k3d__stage, .k3d__list, .k3d__act, .k3d__label { grid-column: 1 / -1; }
+  .k3d__list { margin: 0 -40px; padding: 0 40px; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .k3d .h2-4.k3d__title { font-size: 36px !important; text-wrap: balance; }
+  .k3d .k3d__l1, .k3d .k3d__l2 { display: inline; }
+  .k3d__p.k3d__p--msg { max-width: 250px; }
+  .b2c__card { flex-basis: 46%; }
+}
