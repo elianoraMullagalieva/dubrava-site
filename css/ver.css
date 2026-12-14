@@ -174,3 +174,21 @@ html[data-type="wix"] .logo__word { font-family: "Montserrat", system-ui, sans-s
   .b2p__next { right: calc(62 * var(--u)); }
 }
 @media (max-width: 1023px) { .b2p__card img { aspect-ratio: 2 / 1; } .b2p__cards { bottom: 48px; } }
+
+/* ==========================================================
+   Версия 4 · блок 02: три белые плашки в ряд (без фонового кадра)
+   ========================================================== */
+.b2c { padding-bottom: 72px; }
+.b2c__row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 0 var(--pad); margin-top: 32px; }
+.b2c__row::-webkit-scrollbar { display: none; }
+.b2c__card { flex: 0 0 82%; scroll-snap-align: start; background: var(--card); padding: 14px 14px 16px; border-radius: var(--radius); display: grid; gap: 12px; align-content: start; }
+.b2c__card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
+.b2c__p { font-size: 13px; line-height: 1.45; color: var(--muted); }
+@media (min-width: 1024px) {
+  .b2c { padding-bottom: calc(110 * var(--u)); }
+  .b2c__row { width: calc(1440 * var(--u)); margin: calc(56 * var(--u)) auto 0; padding: 0 calc(62 * var(--u)); overflow: visible; display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(20 * var(--u)); }
+  .b2c__card { padding: calc(16 * var(--u)) calc(16 * var(--u)) calc(20 * var(--u)); gap: calc(16 * var(--u)); }
+  .b2c__card img { aspect-ratio: 5 / 4; }
+  .b2c__p { font-size: max(13px, calc(14 * var(--u))); white-space: nowrap; }
+}
+.b2c__row { scroll-padding-inline: var(--pad); }
